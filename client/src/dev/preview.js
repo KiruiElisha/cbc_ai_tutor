@@ -65,6 +65,7 @@ const mine = {
 }
 
 const api = {
+  'signin.options': { google: true },
   'parent.dashboard': {
     subscription: { active: 1, status: 'Trial', plan: 'Free trial', until: '2026-11-13', max_learners: 3 },
     children: [
