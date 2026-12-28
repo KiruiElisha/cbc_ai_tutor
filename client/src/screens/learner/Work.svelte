@@ -45,16 +45,16 @@
     <Loading />
   {:else if !shown.length}
     <Empty icon={tab === 'todo' ? '🎉' : '📭'} title={t(tab === 'todo' ? 'Nothing to do right now' : 'Nothing here yet')}>
-      <p class="small">{t('Assignments from your teachers appear here after you sync.')}</p>
+      <p class="small">{t('Work from your teachers and Mwalimu appears here after you sync.')}</p>
     </Empty>
   {:else}
     {#each shown as a}
       <a class="card tap row" href={'#/work/' + enc(a.name)}>
-        <span style="font-size: 1.5rem">{a.assignment_type === 'Project' ? '🧪' : a.assignment_type === 'Homework' ? '🏠' : '📝'}</span>
+        <span style="font-size: 1.5rem">{a.by_ai ? '🦉' : a.assignment_type === 'Project' ? '🧪' : a.assignment_type === 'Homework' ? '🏠' : '📝'}</span>
         <div class="grow">
           <b>{a.title}</b>
           <div class="small muted">
-            {t(a.assignment_type)}
+            {a.by_ai ? t('From Mwalimu') + ' · ' : ''}{t(a.assignment_type)}
             {#if a.due_date} · {tf('due {date}', { date: date(a.due_date) })}{/if}
           </div>
         </div>

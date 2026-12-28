@@ -219,15 +219,22 @@ def _stringify(rows: list[dict]) -> list[dict]:
 
 
 def visible_assignments(scope: frappe._dict, cutoff=None) -> list[dict]:
-	"""Published work set for this learner's grade by a teacher at their school."""
-	if not scope.custom_school:
-		return []
-	teachers = frappe.get_all("Instructor", filters={"custom_school": scope.custom_school}, pluck="name")
-	if not teachers:
+	"""Published work for this learner's grade: set by a teacher at their school, and, with a trial or
+	plan, by Mwalimu."""
+	teachers = (
+		frappe.get_all("Instructor", filters={"custom_school": scope.custom_school}, pluck="name")
+		if scope.custom_school
+		else []
+	)
+	sources = []
+	if teachers:
+		sources.append(["instructor", "in", teachers])
+	if common.entitlement_for_student(scope.name).active:
+		sources.append(["by_ai", "=", 1])
+	if not sources:
 		return []
 	filters = {
 		"grade": scope.custom_grade,
-		"instructor": ["in", teachers],
 		"status": ["in", ["Published", "Closed"]],
 		"is_active": 1,
 	}
@@ -236,8 +243,10 @@ def visible_assignments(scope: frappe._dict, cutoff=None) -> list[dict]:
 	return frappe.get_all(
 		"Assignment",
 		filters=filters,
+		or_filters=sources,
 		fields=[
 			"name",
+			"by_ai",
 			"title",
 			"assignment_type",
 			"description",
@@ -550,7 +559,7 @@ def handle_assignment_submission(student, scope, payload, event):
 	if name:
 		doc = frappe.get_doc("Assignment Submission", name)
 		if doc.status == "Reviewed":
-			raise SyncRejected("already_reviewed", _("Your teacher has already reviewed this work."))
+			raise SyncRejected("already_reviewed", _("This work has already been marked."))
 	else:
 		doc = frappe.get_doc(
 			{"doctype": "Assignment Submission", "assignment": assignment, "student": student}
@@ -563,6 +572,10 @@ def handle_assignment_submission(student, scope, payload, event):
 	doc.save(ignore_permissions=True)
 	if attachment:
 		_attach_file_to(attachment, "Assignment Submission", doc.name)
+	if work.by_ai:
+		from cbc_ai_tutor.ai.assignments import enqueue_mark
+
+		enqueue_mark(doc.name)
 	return {"doctype": "Assignment Submission", "name": doc.name, "status": doc.status}
 
 
