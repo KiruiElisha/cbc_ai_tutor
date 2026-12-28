@@ -83,13 +83,18 @@ Reply with JSON only: {{"level": "one of: {levels}", "comment": "..."}}"""
 
 
 def top_up() -> dict:
-	"""Close old work, then bring each grade that has learners up to its number of open pieces."""
+	"""Bring each grade that has learners up to its number of open pieces, then close old work."""
+	written = _write_missing()
+	# Last, so that a failed piece's rollback can't undo it.
 	close_old()
-	frappe.db.commit()
+	return {"written": written}
+
+
+def _write_missing() -> int:
 	wanted = cint(common.setting("ai_assignments_per_grade", 3))
 	written, failed = 0, 0
 	if wanted <= 0 or not cint(common.setting("ai_enabled", 1)):
-		return {"written": 0}
+		return 0
 	for grade in _grades():
 		for _n in range(max(0, wanted - _open(grade))):
 			lesson = next_topic(grade)
@@ -104,9 +109,9 @@ def top_up() -> dict:
 				frappe.log_error(title=f"CBC assignment for {grade} could not be written")
 				failed += 1
 				if failed >= FAILURES_IN_A_ROW:
-					return {"written": written}
+					return written
 				break  # the same topic would be picked again; the next grade may do better
-	return {"written": written}
+	return written
 
 
 def enqueue_top_up() -> None:
