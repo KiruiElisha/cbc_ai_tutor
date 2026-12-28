@@ -48,7 +48,7 @@ Rules:
 - Use Kenyan everyday life and only things found in most homes. Nothing to buy, no internet needed.
 - Keep it safe: no fire, medicine, sharp tools, deep water, or going out alone or meeting strangers.
 - Never ask for names, addresses, phone numbers, family income, health or religion, or for photos of people.
-- It is handed in as a typed answer or one photo of written or drawn work, so ask only for what fits that.
+- It is handed in as a typed answer or one photo or screenshot of the work, so ask only for what fits that.
 - Accurate facts only. If the learning area is Kiswahili, write everything in Kiswahili.
 
 Reply with JSON only: {{"title": "short title", "description": "Markdown: the task in numbered steps, then what to hand in, then what good work looks like"}}"""
@@ -287,7 +287,7 @@ def _picture(file_url: str | None) -> dict | None:
 		image = ImageOps.exif_transpose(Image.open(io.BytesIO(content))).convert("RGB")
 	except Exception:
 		return None
-	image.thumbnail((1600, 1600))
+	image.thumbnail((2000, 2000))
 	out = io.BytesIO()
 	image.save(out, "JPEG", quality=80)
 	return {"mime": "image/jpeg", "data": base64.b64encode(out.getvalue()).decode()}

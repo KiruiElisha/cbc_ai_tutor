@@ -1,5 +1,7 @@
 """Mwalimu sets work for a grade, learners with a plan see it, and what they hand in is marked."""
 
+import base64
+import io
 import json
 import unittest
 from unittest.mock import patch
@@ -173,3 +175,20 @@ class TestMwalimuAssignments(unittest.TestCase):
 		row, call = self.mark(name, "Meeting Expectations")
 		self.assertEqual(row.status, "Returned")
 		call.assert_not_called()
+
+	def test_a_screenshot_alone_is_sent_to_be_marked(self):
+		from PIL import Image
+
+		self.top_up()
+		work = frappe.get_all("Assignment", {"by_ai": 1, "grade": GRADE}, pluck="name")[0]
+		picture = io.BytesIO()
+		Image.new("RGB", (1080, 2340), "white").save(picture, "PNG")
+		file = sync.save_upload(
+			"screenshot.png", base64.b64encode(picture.getvalue()).decode(), "Student", self.student
+		)
+		name = self.hand_in(work, "w-1", text="", attachment=file["file_url"])
+		row, call = self.mark(name, "Exceeding Expectations")
+		self.assertEqual(row.status, "Reviewed")
+		sent = call.call_args.kwargs["images"][0]
+		self.assertEqual(sent["mime"], "image/jpeg")
+		self.assertEqual(Image.open(io.BytesIO(base64.b64decode(sent["data"]))).height, 2000)
