@@ -1,4 +1,5 @@
 import { prefs } from './prefs.js'
+import { LEARNER } from './sw-learner.js'
 
 /**
  * Kiswahili for the screens children use (menus, Learn, Mwalimu, lessons, quizzes, practice).
@@ -72,5 +73,10 @@ const SW = {
 const lang = () => prefs().lang
 
 export function t(text) {
-  return lang() === 'sw' ? SW[text] ?? text : text
+  return lang() === 'sw' ? SW[text] ?? LEARNER[text] ?? text : text
+}
+
+/** A sentence with values in it: tf('Question {n} of {total}', { n: 1, total: 5 }). */
+export function tf(text, values) {
+  return t(text).replace(/\{(\w+)\}/g, (all, key) => values[key] ?? all)
 }

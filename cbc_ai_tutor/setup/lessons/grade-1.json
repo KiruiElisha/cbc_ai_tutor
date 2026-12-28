@@ -26,7 +26,8 @@
      "On a table",
      "On broken glass"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Flat ground with no stones means you will not trip or get hurt when you land."
    },
    {
     "question": "How should you land after a jump?",
@@ -36,7 +37,8 @@
      "Softly with bent knees",
      "With straight stiff legs"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Bent knees work like springs, so the landing does not hurt your legs."
    },
    {
     "question": "What can you use to make a skipping rope?",
@@ -46,7 +48,8 @@
      "A plate",
      "A cup"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "A long strip of cloth bends easily, so you can swing it over your head and under your feet."
    },
    {
     "question": "In a star jump, your arms and legs...",
@@ -56,7 +59,8 @@
      "Stay on the ground",
      "Open wide like a star"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Your arms and legs spread out like the points of a star."
    }
   ]
  },
@@ -87,7 +91,8 @@
      "Sorry",
      "Good morning"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "We say \"Good morning\" when we meet someone in the morning."
    },
    {
     "question": "Which word starts with the /b/ sound?",
@@ -97,7 +102,8 @@
      "Apple",
      "Cat"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Say \"ball\" slowly. The first sound you hear is /b/."
    },
    {
     "question": "Someone asks, 'How are you?' What do you answer?",
@@ -107,7 +113,8 @@
      "Goodbye",
      "Go away"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "\"I am fine, thank you\" tells the person how you feel, and it is polite."
    },
    {
     "question": "What do we say when we are leaving?",
@@ -117,7 +124,8 @@
      "Hello",
      "Thank you"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "\"Goodbye\" is what we say when we leave."
    }
   ]
  },
@@ -148,7 +156,8 @@
      "Before eating and after the toilet",
      "Only when they look dirty"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Washing before eating and after the toilet keeps germs out of our mouths."
    },
    {
     "question": "What do we use to clean our teeth?",
@@ -158,7 +167,8 @@
      "A toothbrush or mswaki",
      "A towel"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "A toothbrush or mswaki rubs food and dirt off our teeth."
    },
    {
     "question": "Why do we keep our bodies clean?",
@@ -168,7 +178,8 @@
      "To make germs grow",
      "To stay healthy"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "A clean body has fewer germs, so we do not fall sick easily."
    },
    {
     "question": "How long should you scrub your hands with soap?",
@@ -178,7 +189,8 @@
      "Count to 2",
      "Count to 5"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Counting slowly to 20 gives the soap time to remove germs."
    }
   ]
  },
@@ -209,7 +221,8 @@
      "Sijambo",
      "Kwaheri"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "\"Hujambo?\" huulizwa mtu mmoja, naye hujibu \"Sijambo\"."
    },
    {
     "question": "Tunasema nini kwa mtu mzima tunapomwamkua?",
@@ -219,7 +232,8 @@
      "Pole",
      "Usiku mwema"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "\"Shikamoo\" ni salamu ya heshima kwa mtu mzima."
    },
    {
     "question": "Mtu mzima anajibu 'Shikamoo' kwa kusema...",
@@ -229,7 +243,8 @@
      "Kwaheri",
      "Sijambo"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Mtu mzima akisalimiwa \"Shikamoo\" hujibu \"Marahaba\"."
    },
    {
     "question": "Tunasema nini tunapoachana na rafiki?",
@@ -239,7 +254,8 @@
      "Habari",
      "Kwaheri"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "\"Kwaheri\" ni neno la kuagana."
    }
   ]
  },
@@ -271,7 +287,8 @@
      "Green",
      "Yellow"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "The pattern is red, blue, red, blue. After red comes blue."
    },
    {
     "question": "Which goes with a shoe?",
@@ -281,7 +298,8 @@
      "A cup",
      "Another shoe"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Shoes are worn in twos, so a shoe goes with another shoe."
    },
    {
     "question": "Which animal is the biggest?",
@@ -291,7 +309,8 @@
      "Cow",
      "Ant"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "A cow is bigger than the other animals in the list."
    },
    {
     "question": "Putting red beans in one group and white beans in another is called...",
@@ -301,7 +320,8 @@
      "Drawing",
      "Counting"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Sorting means putting things that are the same together."
    }
   ]
  }

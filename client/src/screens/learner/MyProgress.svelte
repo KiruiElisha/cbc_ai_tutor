@@ -6,6 +6,7 @@
   import Loading from '../../components/Loading.svelte'
   import { subject } from '../../lib/subjects.js'
   import { earned } from '../../lib/badges.js'
+  import { t, tf } from '../../lib/i18n.js'
 
   let areas = $state([])
   let competencies = $state([])
@@ -21,19 +22,19 @@
     const best = await L.bestScores()
     const attempts = await L.mine('quiz_attempt')
     const out = []
-    let t = { lessons: 0, done: 0, time: 0, quizzes: attempts.length }
+    let sum = { lessons: 0, done: 0, time: 0, quizzes: attempts.length }
     for (const a of await L.list('area')) {
       const lessons = await L.list('lesson', a.name)
       const finished = lessons.filter((l) => done[l.name]?.status === 'Completed').length
       const scores = lessons.filter((l) => l.quiz && best[l.quiz] != null).map((l) => best[l.quiz])
       const time = lessons.reduce((s, l) => s + Number(done[l.name]?.time_spent || 0), 0)
-      t.lessons += lessons.length
-      t.done += finished
-      t.time += time
+      sum.lessons += lessons.length
+      sum.done += finished
+      sum.time += time
       out.push({ ...a, total: lessons.length, finished, avg: scores.length ? scores.reduce((x, y) => x + y, 0) / scores.length : null, time })
     }
     areas = out
-    totals = t
+    totals = sum
     competencies = []
     for (const c of await L.mine('competency')) {
       const o = c.learning_outcome ? await L.one('outcome', c.learning_outcome) : null
@@ -45,45 +46,45 @@
   const tone = (s) => ({ Advanced: 'ok', Proficient: 'brand', Emerging: 'warn' })[s] || ''
 </script>
 
-<TopBar title="My progress" />
+<TopBar title={t('My progress')} />
 <div class="page">
   {#if loading}
     <Loading />
   {:else}
     <div class="grid small">
-      <div class="card"><div class="stat">{totals.done}</div><div class="small muted">lessons done of {totals.lessons}</div></div>
-      <div class="card"><div class="stat">{totals.quizzes}</div><div class="small muted">quizzes taken</div></div>
-      <div class="card"><div class="stat">{minutes(totals.time)}</div><div class="small muted">spent learning</div></div>
-      <div class="card"><div class="stat">🔥 {act.streak}</div><div class="small muted">day{act.streak === 1 ? '' : 's'} in a row</div></div>
+      <div class="card"><div class="stat">{totals.done}</div><div class="small muted">{tf('lessons done of {n}', { n: totals.lessons })}</div></div>
+      <div class="card"><div class="stat">{totals.quizzes}</div><div class="small muted">{t('quizzes taken')}</div></div>
+      <div class="card"><div class="stat">{minutes(totals.time)}</div><div class="small muted">{t('spent learning')}</div></div>
+      <div class="card"><div class="stat">🔥 {act.streak}</div><div class="small muted">{t(act.streak === 1 ? 'day in a row' : 'days in a row')}</div></div>
     </div>
 
-    <div class="section"><h2>Badges</h2><span class="small muted">{badges.filter((b) => b.got).length} of {badges.length}</span></div>
+    <div class="section"><h2>{t('Badges')}</h2><span class="small muted">{badges.filter((b) => b.got).length} {t('of')} {badges.length}</span></div>
     <div class="badges">
       {#each badges as b}
-        <div class="badge" class:got={b.got} title={b.how}>
+        <div class="badge" class:got={b.got} title={t(b.how)}>
           <span class="badge-icon">{b.got ? b.icon : '🔒'}</span>
-          <b>{b.name}</b>
-          <small>{b.how}</small>
+          <b>{t(b.name)}</b>
+          <small>{t(b.how)}</small>
         </div>
       {/each}
     </div>
 
-    <div class="section"><h2>By learning area</h2></div>
+    <div class="section"><h2>{t('By learning area')}</h2></div>
     {#each areas.filter((a) => a.total) as a}
-      {@const t = subject(a.title)}
-      <div class="card" style={t.style}>
-        <div class="row between"><span class="row"><span class="chip" style="width: 34px; height: 34px; font-size: 1.05rem; margin: 0">{t.icon}</span><b>{a.title}</b></span><span class="small muted">{a.finished}/{a.total}</span></div>
+      {@const look = subject(a.title)}
+      <div class="card" style={look.style}>
+        <div class="row between"><span class="row"><span class="chip" style="width: 34px; height: 34px; font-size: 1.05rem; margin: 0">{look.icon}</span><b>{a.title}</b></span><span class="small muted">{a.finished}/{a.total}</span></div>
         <div class="bar" style="margin: 10px 0 8px"><i style="width: {(100 * a.finished) / a.total}%; background: var(--c)"></i></div>
         <div class="small muted">
-          {#if a.avg != null}Quiz average {Math.round(a.avg)}% · {level(a.avg)}{:else}No quizzes yet{/if}
+          {#if a.avg != null}{t('Quiz average')} {Math.round(a.avg)}% · {t(level(a.avg))}{:else}{t('No quizzes yet')}{/if}
         </div>
       </div>
     {:else}
-      <p class="muted">Finish a lesson to see your progress here.</p>
+      <p class="muted">{t('Finish a lesson to see your progress here.')}</p>
     {/each}
 
     {#if competencies.length}
-      <div class="section"><h2>From your teachers</h2></div>
+      <div class="section"><h2>{t('From your teachers')}</h2></div>
       {#each competencies as c}
         <div class="card flat">
           <div class="row between"><span class="pill {tone(c.status)}">{c.status}</span><span class="small muted">{date(c.date)}</span></div>

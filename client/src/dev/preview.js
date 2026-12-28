@@ -1,12 +1,13 @@
 /**
  * Browser preview of the app with sample data, for design work and screenshots:
- *   npm run preview:ui        then open http://localhost:1420/?role=Learner (or Parent, Teacher, guest)
+ *   npm run preview:ui        then open http://localhost:1420/?role=Learner (or Parent, Teacher, guest;
+ *   &grade=Grade 2 for the home of the youngest)
  * It stands in for the Rust side (window.__TAURI_INTERNALS__). Never part of a real build.
  */
 
 const role = new URLSearchParams(location.search).get('role') || 'Learner'
 
-const learner = { student: 'EDU-STU-0001', name: 'Amina Wanjiru', first_name: 'Amina', grade: 'Grade 4', learner_code: 'AMW-4821' }
+const learner = { student: 'EDU-STU-0001', name: 'Amina Wanjiru', first_name: 'Amina', grade: new URLSearchParams(location.search).get('grade') || 'Grade 4', learner_code: 'AMW-4821' }
 
 const sessions = {
   Learner: { role: 'Learner', profile: { learner } },
@@ -46,8 +47,8 @@ const lessons = [
 ]
 
 const questions = [
-  { name: 'QQ-1', question: 'A chapati is cut into 4 equal pieces. You eat 1. What fraction did you eat?', options: [{ id: 'a', text: '1/4', is_correct: 1 }, { id: 'b', text: '1/2', is_correct: 0 }, { id: 'c', text: '4/1', is_correct: 0 }, { id: 'd', text: '3/4', is_correct: 0 }] },
-  { name: 'QQ-2', question: 'In 3/5, which number is the denominator?', options: [{ id: 'a', text: '3', is_correct: 0 }, { id: 'b', text: '5', is_correct: 1 }, { id: 'c', text: '8', is_correct: 0 }, { id: 'd', text: '2', is_correct: 0 }] },
+  { name: 'QQ-1', why: '4 is how many equal pieces the chapati was cut into, and you ate 1 of them.', similar: { question: 'An orange has 8 equal pieces. You eat 1. What fraction did you eat?', options: ['1/8', '8/1', '7/8', '1/2'], answer: 0, why: 'You ate 1 of the 8 equal pieces.' }, question: 'A chapati is cut into 4 equal pieces. You eat 1. What fraction did you eat?', options: [{ id: 'a', text: '1/4', is_correct: 1 }, { id: 'b', text: '1/2', is_correct: 0 }, { id: 'c', text: '4/1', is_correct: 0 }, { id: 'd', text: '3/4', is_correct: 0 }] },
+  { name: 'QQ-2', why: 'The denominator is the bottom number. It tells how many equal parts there are.', question: 'In 3/5, which number is the denominator?', options: [{ id: 'a', text: '3', is_correct: 0 }, { id: 'b', text: '5', is_correct: 1 }, { id: 'c', text: '8', is_correct: 0 }, { id: 'd', text: '2', is_correct: 0 }] },
   { name: 'QQ-3', question: 'Which fraction is bigger?', options: [{ id: 'a', text: '1/2', is_correct: 1 }, { id: 'b', text: '1/4', is_correct: 0 }] },
 ]
 const quizzes = { 'Q-FRAC': { name: 'Q-FRAC', title: 'Fractions check', passing_score: 60, questions: questions.map((q) => q.name), question_rows: questions } }
@@ -68,7 +69,7 @@ const api = {
   'parent.dashboard': {
     subscription: { active: 1, status: 'Trial', plan: 'Free trial', until: '2026-11-13', max_learners: 3 },
     children: [
-      { student: 'EDU-STU-0001', name: 'Amina Wanjiru', first_name: 'Amina', grade: 'Grade 4', learner_code: 'AMW-4821', enabled: 1, lessons_completed_this_week: 6, quiz_average_this_week: 78, last_active: '2026-10-30 08:12:00' },
+      { student: 'EDU-STU-0001', name: 'Amina Wanjiru', first_name: 'Amina', grade: 'Grade 4', learner_code: 'AMW-4821', enabled: 1, badges: [{ id: 'streak-3', icon: '🔥', name: 'On fire', date: '2026-10-30' }], lessons_completed_this_week: 6, quiz_average_this_week: 78, last_active: '2026-10-30 08:12:00' },
       { student: 'EDU-STU-0002', name: 'Brian Kamau', first_name: 'Brian', grade: 'Grade 7', learner_code: 'BKA-1934', enabled: 1, lessons_completed_this_week: 2, quiz_average_this_week: null, last_active: '2026-10-27 19:30:00' },
     ],
   },
@@ -93,7 +94,7 @@ const api = {
     ],
     recent_quizzes: [{ quiz: 'Q-FRAC', lesson_title: 'What is a fraction?', score: 80, attempt_number: 1, time_completed: '2026-10-30 08:20:00', creation: '2026-10-30 08:20:00' }],
     assignments: [{ title: 'Measure things at home', type: 'Homework', due_date: '2026-11-04', status: 'Not handed in' }],
-    competencies: [], assessments: [],
+    competencies: [], assessments: [], badges: [{ id: 'streak-3', icon: '🔥', name: 'On fire', date: '2026-10-30' }],
   },
   'parent.child_conversations': [],
   'teacher.students': [

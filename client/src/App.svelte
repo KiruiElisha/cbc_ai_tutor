@@ -14,6 +14,8 @@
   route('/practice', 'practice')
   route('/review', 'review')
   route('/exam', 'exam')
+  route('/play', 'play')
+  route('/play/:game', 'play')
   route('/drill', 'drill')
   route('/drill/:topic', 'drill')
   route('/work', 'work')
@@ -45,6 +47,7 @@
   import { router, go } from './lib/router.svelte.js'
   import Icon from './components/Icon.svelte'
   import Loading from './components/Loading.svelte'
+  import Celebration from './components/Celebration.svelte'
 
   import Welcome from './screens/auth/Welcome.svelte'
   import Login from './screens/auth/Login.svelte'
@@ -61,6 +64,7 @@
   import Review from './screens/learner/Review.svelte'
   import Exam from './screens/learner/Exam.svelte'
   import Drill from './screens/learner/Drill.svelte'
+  import Play from './screens/learner/Play.svelte'
   import Work from './screens/learner/Work.svelte'
   import WorkItem from './screens/learner/WorkItem.svelte'
   import MyProgress from './screens/learner/MyProgress.svelte'
@@ -85,7 +89,7 @@
   const screens = {
     guest: { home: Welcome, login: Login, signup: Signup, learner_login: LearnerLogin, settings: Settings },
     Learner: {
-      home: LearnerHome, area: Area, lesson: Lesson, quiz: Quiz, tutor: Tutor, practice: Practice, review: Review, exam: Exam, drill: Drill,
+      home: LearnerHome, area: Area, lesson: Lesson, quiz: Quiz, tutor: Tutor, practice: Practice, review: Review, exam: Exam, drill: Drill, play: Play,
       work: Work, work_item: WorkItem, my_progress: MyProgress, sync: Sync, settings: Settings,
     },
     Parent: {
@@ -204,6 +208,8 @@
     </nav>
   </div>
 {/if}
+
+<Celebration />
 
 <div class="toasts" aria-live="polite">
   {#each toasts as t (t.id)}

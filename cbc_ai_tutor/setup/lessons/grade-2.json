@@ -26,7 +26,8 @@
      "Two feet",
      "Your knees"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Hopping uses one foot. If you land on two feet, it is a jump."
    },
    {
     "question": "Hopping to the left or right is hopping...",
@@ -36,7 +37,8 @@
      "Sideways",
      "Up"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Left and right are your sides, so moving that way is sideways."
    },
    {
     "question": "Hopscotch is a game where you...",
@@ -46,7 +48,8 @@
      "Hop into boxes drawn on the ground",
      "Kick a ball"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "In hopscotch you draw boxes on the ground and hop from box to box."
    },
    {
     "question": "Hopping helps us to...",
@@ -56,7 +59,8 @@
      "Get sick",
      "Sleep"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Hopping makes your legs strong and teaches your body to balance."
    }
   ]
  },
@@ -87,7 +91,8 @@
      "Chair",
      "Ball"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "\"Ship\" starts with s and h together, which make the /sh/ sound."
    },
    {
     "question": "Which word has the /ch/ sound?",
@@ -97,7 +102,8 @@
      "Thumb",
      "Child"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "\"Child\" starts with c and h together, which make the /ch/ sound."
    },
    {
     "question": "'Touch your nose, then clap.' What do you do first?",
@@ -107,7 +113,8 @@
      "Sit down",
      "Touch your nose"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "\"Then\" tells you what comes second, so touching your nose comes first."
    },
    {
     "question": "Which letters make the sound at the start of 'three'?",
@@ -117,7 +124,8 @@
      "th",
      "sh"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "\"Three\" starts with t and h together: th."
    }
   ]
  },
@@ -148,7 +156,8 @@
      "Cooking pot",
      "Table"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Only you should use your toothbrush, because sharing it spreads germs."
    },
    {
     "question": "Which item is shared by everyone at home?",
@@ -158,7 +167,8 @@
      "Comb",
      "Handkerchief"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Everyone at home can use the cups after they are washed."
    },
    {
     "question": "What do we use to clean the floor?",
@@ -168,7 +178,8 @@
      "A cup",
      "A comb"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "A broom sweeps dust and dirt off the floor."
    },
    {
     "question": "Why do we dry clothes in the sun?",
@@ -178,7 +189,8 @@
      "Sunlight helps kill germs",
      "To make them wet"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Sunlight dries clothes well and helps to kill germs on them."
    }
   ]
  },
@@ -209,7 +221,8 @@
      "Kwaheri",
      "Umeamkaje?"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "\"Umeamkaje?\" humaanisha umeamka vipi, kwa hivyo husemwa asubuhi."
    },
    {
     "question": "Mtu akisema 'Usiku mwema', unajibu...",
@@ -219,7 +232,8 @@
      "Asubuhi",
      "Hujambo"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "\"Nawe pia\" humtakia mwenzako usiku mwema vilevile."
    },
    {
     "question": "'Habari za jioni?' inasemwa wakati gani?",
@@ -229,7 +243,8 @@
      "Asubuhi",
      "Usiku wa manane"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Neno \"jioni\" linakuonyesha wakati wa salamu hiyo."
    },
    {
     "question": "Kwa nini tunaamkua watu?",
@@ -239,7 +254,8 @@
      "Kuwachokoza",
      "Kuwakasirisha"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Salamu huonyesha kuwa tunawaheshimu na kuwajali watu."
    }
   ]
  },
@@ -271,7 +287,8 @@
      "3",
      "34"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "In 34, the 3 is in the tens place, so there are 3 tens."
    },
    {
     "question": "What number comes after 49?",
@@ -281,7 +298,8 @@
      "50",
      "40"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Count on one from 49 and you reach 50."
    },
    {
     "question": "5 tens and 7 ones make...",
@@ -291,7 +309,8 @@
      "12",
      "75"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "5 tens make 50, and 7 ones make 7. 50 and 7 is 57."
    },
    {
     "question": "Which number comes before 70?",
@@ -301,7 +320,8 @@
      "80",
      "60"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Count back one from 70 and you reach 69."
    }
   ]
  }

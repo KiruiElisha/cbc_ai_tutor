@@ -343,7 +343,7 @@ fn str_of(v: &Value, key: &str) -> String {
 
 /// Record an offline action and show its effect straight away.
 pub fn queue(state: &AppState, scope: &str, kind: &str, payload: Value) -> AppResult<Value> {
-    const KINDS: &[&str] = &["lesson_progress", "quiz_attempt", "assignment_submission", "practice_answers", "ai_feedback"];
+    const KINDS: &[&str] = &["lesson_progress", "quiz_attempt", "assignment_submission", "practice_answers", "ai_feedback", "badge_shared"];
     if !KINDS.contains(&kind) {
         return Err(AppError::Invalid(format!("Unknown event {kind}.")));
     }

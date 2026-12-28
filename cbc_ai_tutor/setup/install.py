@@ -7,6 +7,7 @@ Run it again on an existing site with:
 """
 
 import frappe
+from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 from cbc_ai_tutor.setup.curriculum import import_bundled
 
@@ -136,11 +137,37 @@ PLANS = [
 ]
 
 
+# Added to Education's Question: what the app tells a child who gets it wrong.
+QUESTION_FIELDS = [
+	{
+		"fieldname": "custom_explanation",
+		"fieldtype": "Small Text",
+		"label": "Why the answer is right",
+		"description": "One or two short sentences to the learner, shown after they answer.",
+		"insert_after": "options",
+	},
+	{
+		"fieldname": "custom_similar",
+		"fieldtype": "Code",
+		"options": "JSON",
+		"label": "A similar question to try",
+		"description": "Offered after a wrong answer and never marked. Mwalimu writes it overnight.",
+		"insert_after": "custom_explanation",
+	},
+]
+
+
 def after_install():
+	ensure_fields()
 	seed()
 
 
+def ensure_fields():
+	create_custom_fields({"Question": QUESTION_FIELDS}, ignore_validate=True)
+
+
 def after_migrate():
+	ensure_fields()
 	ensure_roles()
 	ensure_settings()
 	seed_grades()

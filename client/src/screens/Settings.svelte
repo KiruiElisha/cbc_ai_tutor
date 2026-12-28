@@ -11,6 +11,8 @@
   import VoiceSettings from '../components/VoiceSettings.svelte'
   import { canSpeak } from '../lib/voice.js'
   import { prefs, setPref } from '../lib/prefs.js'
+  import { readsQuestions } from '../lib/young.js'
+  import { t } from '../lib/i18n.js'
 
   let role = $derived(app.session?.role || null)
   let adult = $derived(role === 'Parent' || role === 'Teacher')
@@ -157,7 +159,13 @@
         {/each}
       </div>
     </div>
-    {#if canSpeak && role === 'Learner'}<VoiceSettings />{/if}
+    {#if canSpeak && role === 'Learner'}
+      <VoiceSettings />
+      <div class="row between">
+        <span id="read-questions"><b>{t('Read questions to me')}</b></span>
+        <input type="checkbox" class="switch" role="switch" aria-labelledby="read-questions" checked={readsQuestions()} onchange={(e) => pick('readQuestions', e.currentTarget.checked ? 'on' : 'off')} />
+      </div>
+    {/if}
     <p class="small muted" style="margin: 0">Kiswahili covers the learner's screens: menus, lessons, quizzes, practice and Mwalimu. Mwalimu answers in Kiswahili when asked in Kiswahili.</p>
   </div>
 

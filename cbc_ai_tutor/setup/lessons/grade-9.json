@@ -27,7 +27,8 @@
      "At early flowering",
      "When it is very old"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "At early flowering, the grass has plenty of leaves and is full of nutrients."
    },
    {
     "question": "Green forage stored without air so it ferments is...",
@@ -37,7 +38,8 @@
      "Hay",
      "Mulch"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Hay is dried. Silage is stored green without air, so it ferments."
    },
    {
     "question": "Good hay should be...",
@@ -47,7 +49,8 @@
      "Wet and smelly",
      "Green with a sweet smell"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "A green colour and sweet smell show that the hay dried well and has no mould."
    },
    {
     "question": "Hay should be stored...",
@@ -57,7 +60,8 @@
      "On wet ground",
      "Near a fire"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Hay that gets wet grows mould and rots."
    }
   ]
  },
@@ -88,7 +92,8 @@
      "Physiotherapist",
      "Photographer"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "A choreographer plans the steps and movements of a dance."
    },
    {
     "question": "Which is a career in sports?",
@@ -98,7 +103,8 @@
      "Sound engineer",
      "Animator"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "A coach trains players and teams, so the job is in sports."
    },
    {
     "question": "Which body helps Kenyan artists protect their work?",
@@ -108,7 +114,8 @@
      "KRA",
      "NTSA"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "KECOBO is the Kenya Copyright Board."
    },
    {
     "question": "Which is an entrepreneurship opportunity in the arts?",
@@ -118,7 +125,8 @@
      "Photography for weddings",
      "Copying other artists' work"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "A photographer can earn money by selling a service to customers."
    }
   ]
  },
@@ -149,7 +157,8 @@
      "Slept late",
      "Passed away"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "A euphemism is a softer way of saying something painful."
    },
    {
     "question": "The topic argued in a debate is called the...",
@@ -159,7 +168,8 @@
      "Chair",
      "Judge"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "The motion is the statement that one side supports and the other opposes."
    },
    {
     "question": "Which is a polite way to disagree?",
@@ -169,7 +179,8 @@
      "That's nonsense",
      "You are stupid"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "You show respect first, and then you give a different view."
    },
    {
     "question": "In a debate you should attack...",
@@ -179,7 +190,8 @@
      "The argument, not the person",
      "The audience"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "A debate is about ideas. Insulting a person does not answer their point."
    }
   ]
  },
@@ -210,7 +222,8 @@
      "Proton",
      "Electron"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Electrons are negative, protons are positive and neutrons have no charge."
    },
    {
     "question": "An atom has 11 protons and 12 neutrons. Its mass number is...",
@@ -220,7 +233,8 @@
      "1",
      "12"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Mass number is protons plus neutrons: 11 + 12 = 23."
    },
    {
     "question": "What is the electron arrangement of oxygen (atomic number 8)?",
@@ -230,7 +244,8 @@
      "2.6",
      "6.2"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "The first shell holds 2 electrons. The other 6 go into the second shell: 2.6."
    },
    {
     "question": "Which element is a metal?",
@@ -240,7 +255,8 @@
      "Oxygen",
      "Copper"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Copper is shiny, conducts electricity and can be bent, as metals can."
    }
   ]
  },
@@ -271,7 +287,8 @@
      "Mpinzani",
      "Katibu"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Mwenyekiti huongoza mjadala na kuhakikisha kila upande unapata nafasi."
    },
    {
     "question": "Wanaounga mkono hoja huitwa...",
@@ -281,7 +298,8 @@
      "Watetezi",
      "Makatibu"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Watetezi huunga mkono hoja, na wapinzani huipinga."
    },
    {
     "question": "Katika mjadala tunapaswa kupinga...",
@@ -291,7 +309,8 @@
      "Hoja, si mtu",
      "Mtu"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Tunajadili mawazo. Kumshambulia mtu hakujibu hoja yake."
    },
    {
     "question": "Wanaoamua upande ulioshinda ni...",
@@ -301,7 +320,8 @@
      "Wapinzani",
      "Watetezi"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Mahakimu husikiliza pande zote mbili kisha hutoa uamuzi."
    }
   ]
  },
@@ -333,7 +353,8 @@
      "+7",
      "−12"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "A negative times a negative gives a positive, and 4 × 3 = 12."
    },
    {
     "question": "What is 5 − (−3)?",
@@ -343,7 +364,8 @@
      "−2",
      "8"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Taking away a negative is the same as adding: 5 + 3 = 8."
    },
    {
     "question": "What is −3 + 4 × (−2)?",
@@ -353,7 +375,8 @@
      "−11",
      "−2"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Multiply first: 4 × (−2) = −8. Then −3 + (−8) = −11."
    },
    {
     "question": "What is (−20) ÷ 5?",
@@ -363,7 +386,8 @@
      "4",
      "25"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "A negative divided by a positive gives a negative, and 20 ÷ 5 = 4."
    }
   ]
  },
@@ -394,7 +418,8 @@
      "4 metres up",
      "1 metre up"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "This is the 4 to 1 rule: for every 4 metres up, the foot of the ladder is 1 metre out."
    },
    {
     "question": "Three points of contact means...",
@@ -404,7 +429,8 @@
      "Jumping off",
      "Two feet and one hand on the ladder"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "With two feet and one hand on the ladder, you stay steady while the other hand moves."
    },
    {
     "question": "Which is personal protective equipment?",
@@ -414,7 +440,8 @@
      "A newspaper",
      "A safety harness"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "A harness is worn on the body, and it catches you if you fall."
    },
    {
     "question": "The biggest danger on raised platforms is...",
@@ -424,7 +451,8 @@
      "Sunburn only",
      "Hunger"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "You are working high up, so a fall is what can hurt you most."
    }
   ]
  },
@@ -455,7 +483,8 @@
      "Music",
      "Mathematics"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "STEM is made from the first letters: science, technology, engineering, mathematics."
    },
    {
     "question": "Colleges that train in technical and vocational skills are...",
@@ -465,7 +494,8 @@
      "Primary schools",
      "Churches"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "TVET stands for Technical and Vocational Education and Training."
    },
    {
     "question": "Which is a factor to consider when choosing a career?",
@@ -475,7 +505,8 @@
      "Your favourite colour only",
      "What your friends ate today"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "You are more likely to do well in work that suits what you can do and enjoy."
    },
    {
     "question": "Which career is related to Social Studies?",
@@ -485,7 +516,8 @@
      "Pilot",
      "Chemist"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Diplomats work between countries, so they need to understand people, places and governments."
    }
   ]
  }

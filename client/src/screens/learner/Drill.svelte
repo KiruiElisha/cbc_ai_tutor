@@ -3,6 +3,7 @@
   import { app } from '../../lib/app.svelte.js'
   import { go } from '../../lib/router.svelte.js'
   import { drill, isRight, topicsFor } from '../../lib/maths.js'
+  import { t, tf } from '../../lib/i18n.js'
   import TopBar from '../../components/TopBar.svelte'
 
   /** Maths drills written on the device: no AI, no internet, endless fresh questions. */
@@ -23,7 +24,7 @@
   let q = $derived(questions[at])
   let answered = $derived(chosen !== null)
   let finished = $derived(questions.length && at >= questions.length)
-  let topic = $derived(topics.find((t) => t.key === params.topic))
+  let topic = $derived(topics.find((x) => x.key === params.topic))
 
   onMount(() => {
     topics = topicsFor(grade())
@@ -74,21 +75,21 @@
   const stars = (n) => (n >= 9 ? 3 : n >= 7 ? 2 : n >= 5 ? 1 : 0)
 </script>
 
-<TopBar title={topic ? `Drill · ${topic.title}` : 'Maths drills'} backTo={params.topic ? '/drill' : '/'} />
+<TopBar title={t(topic ? topic.title : 'Maths drills')} backTo={params.topic ? '/drill' : '/'} />
 <div class="page drill">
   {#if !params.topic}
     <div class="card intro">
       <span class="chip" style="--c: #2563eb">🧮</span>
       <div>
-        <h2>Quick maths, any time</h2>
-        <p class="muted">Ten questions at a time, made on your phone. Works with no internet and uses none of your Mwalimu questions.</p>
+        <h2>{t('Quick maths, any time')}</h2>
+        <p class="muted">{t('Ten questions at a time, made on your phone. Works with no internet and uses none of your Mwalimu questions.')}</p>
       </div>
     </div>
     <div class="subjects" style="margin-top: 14px">
-      {#each topics as t}
-        <button class="subject tap" style="--c: #2563eb; text-align: left; font: inherit; cursor: pointer" onclick={() => go('/drill/' + t.key)}>
-          <b>{t.title}</b>
-          <small>{best[t.key] != null ? `Best: ${best[t.key]} / ${ROUND} ${'⭐'.repeat(stars(best[t.key]))}` : 'Not tried yet'}</small>
+      {#each topics as x}
+        <button class="subject tap" style="--c: #2563eb; text-align: left; font: inherit; cursor: pointer" onclick={() => go('/drill/' + x.key)}>
+          <b>{t(x.title)}</b>
+          <small>{best[x.key] != null ? `${t('Best')}: ${best[x.key]} / ${ROUND} ${'⭐'.repeat(stars(best[x.key]))}` : t('Not tried yet')}</small>
         </button>
       {/each}
     </div>
@@ -96,18 +97,18 @@
     <div class="card center result">
       <div class="stars">{'⭐'.repeat(stars(right)) || '💪'}</div>
       <div class="stat">{right} / {questions.length}</div>
-      <p class="muted">{right === questions.length ? 'Perfect score! Hongera!' : right >= 7 ? 'Great work! Try again to beat it.' : 'Good practice. Every round makes you faster.'}</p>
+      <p class="muted">{t(right === questions.length ? 'Every answer right. Hongera!' : right >= 7 ? 'Great work! Try again to beat it.' : 'Good practice. Every round makes you faster.')}</p>
       <div class="row wrap" style="justify-content: center">
-        <button class="btn" onclick={start}>New round</button>
-        <a class="btn ghost" href="#/drill">Other topics</a>
+        <button class="btn" onclick={start}>{t('New round')}</button>
+        <a class="btn ghost" href="#/drill">{t('Other topics')}</a>
       </div>
     </div>
   {:else if q}
-    <div class="dots" aria-label="Question {at + 1} of {questions.length}">
+    <div class="dots" aria-label={tf('Question {n} of {total}', { n: at + 1, total: questions.length })}>
       {#each questions as _, i}<i class:done={i < at} class:now={i === at}></i>{/each}
     </div>
     <div class="card question">
-      <div class="small muted">Question {at + 1} of {questions.length}</div>
+      <div class="small muted">{tf('Question {n} of {total}', { n: at + 1, total: questions.length })}</div>
       <div class="prompt">{q.prompt}</div>
 
       {#if q.options}
@@ -122,16 +123,16 @@
         </div>
       {:else}
         <form class="row" onsubmit={(e) => (e.preventDefault(), answer(typed))}>
-          <input bind:this={input} bind:value={typed} inputmode="text" placeholder="Your answer, e.g. 3/4" disabled={answered} />
-          <button class="btn" disabled={answered || !typed.trim()}>Check</button>
+          <input bind:this={input} bind:value={typed} inputmode="text" placeholder={t('Your answer, e.g. 3/4')} disabled={answered} />
+          <button class="btn" disabled={answered || !typed.trim()}>{t('Check')}</button>
         </form>
       {/if}
 
       {#if answered}
         <div class="banner {isRight(chosen, q.answer) ? 'ok' : 'bad'}" style="margin: 14px 0 0">
-          {isRight(chosen, q.answer) ? '✅ Correct!' : `❌ The answer is ${q.answer}.`} {q.why}
+          {isRight(chosen, q.answer) ? '✅ ' + t('Correct!') : '❌ ' + tf('The answer is {n}.', { n: q.answer })} {q.why}
         </div>
-        <button class="btn block" style="margin-top: 12px" onclick={next}>{at + 1 < questions.length ? 'Next question' : 'See my score'}</button>
+        <button class="btn block" style="margin-top: 12px" onclick={next}>{t(at + 1 < questions.length ? 'Next question' : 'See my score')}</button>
       {/if}
     </div>
   {/if}

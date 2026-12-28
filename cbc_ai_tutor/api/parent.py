@@ -8,7 +8,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, cint, getdate, now_datetime, nowdate, strip_html
 
-from cbc_ai_tutor.api import common, progress, sync
+from cbc_ai_tutor.api import badges, common, progress, sync
 from cbc_ai_tutor.api.auth import _learner_domain, learner_card
 
 GENDERS = ("Male", "Female")
@@ -23,6 +23,7 @@ def dashboard() -> dict:
 		card = learner_card(student)
 		card["enabled"] = frappe.db.get_value("Student", student, "enabled")
 		card.update(progress.summary(student))
+		card["badges"] = badges.shared(student, limit=3)
 		children.append(card)
 	unread = frappe.db.count(
 		"Parental Feedback",
@@ -247,6 +248,7 @@ def child_progress(student: str) -> dict:
 	report = progress.report(student)
 	report["learner"]["enabled"] = cint(frappe.db.get_value("Student", student, "enabled"))
 	report["limits"] = child_limits(student)
+	report["badges"] = badges.shared(student)
 	return report
 
 

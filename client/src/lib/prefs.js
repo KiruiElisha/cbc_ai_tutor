@@ -1,10 +1,10 @@
 /**
  * How this device shows the app: light or dark, text size, language and how fast
- * Mwalimu reads. Kept on the device
+ * Mwalimu reads, and whether questions are read out by themselves ('auto': Grades 1 to 3). Kept on the device
  * (a phone shared by siblings keeps one setting) and applied before the first screen draws.
  */
 const KEY = 'cbc:prefs'
-const DEFAULTS = { theme: 'auto', text: 'normal', lang: 'en', voiceSpeed: 'normal' }
+const DEFAULTS = { theme: 'auto', text: 'normal', lang: 'en', voiceSpeed: 'normal', readQuestions: 'auto' }
 
 export function prefs() {
   try {

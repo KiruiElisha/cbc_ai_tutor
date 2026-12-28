@@ -6,7 +6,7 @@ import unittest
 import frappe
 
 from cbc_ai_tutor.setup.curriculum import import_text
-from cbc_ai_tutor.setup.lessons import BUNDLED, add_lesson
+from cbc_ai_tutor.setup.lessons import BUNDLED, add_lesson, add_reasons
 
 GRADE = "LESSONTEST 7"
 
@@ -36,6 +36,15 @@ class TestBundledLessons(unittest.TestCase):
 		self.assertEqual(len(frappe.get_doc("Quiz", lesson.quiz).question), 4)
 		self.assertIsNone(add_lesson(GRADE, self.row))
 
+	def test_a_lesson_imported_before_the_reasons_gets_them_and_a_teachers_own_stays(self):
+		old = {**self.row, "quiz": [{k: v for k, v in q.items() if k != "why"} for q in self.row["quiz"]]}
+		quiz = frappe.get_doc("Quiz", frappe.db.get_value("Lesson", add_lesson(GRADE, old), "quiz"))
+		names = [q.question_link for q in quiz.question]
+		frappe.db.set_value("Question", names[0], "custom_explanation", "My teacher's own words.")
+		self.assertEqual(add_reasons(GRADE, self.row), 3)
+		reasons = [frappe.db.get_value("Question", n, "custom_explanation") for n in names]
+		self.assertEqual(reasons, ["My teacher's own words."] + [q["why"] for q in self.row["quiz"][1:]])
+
 	def test_every_bundled_lesson_is_complete(self):
 		for file in sorted(BUNDLED.glob("*.json")):
 			for row in json.loads(file.read_text()):
@@ -46,3 +55,4 @@ class TestBundledLessons(unittest.TestCase):
 				for q in row["quiz"]:
 					self.assertEqual(len(set(q["options"])), 4, where)
 					self.assertIn(q["answer"], range(4), where)
+					self.assertTrue(q["why"].strip(), where)

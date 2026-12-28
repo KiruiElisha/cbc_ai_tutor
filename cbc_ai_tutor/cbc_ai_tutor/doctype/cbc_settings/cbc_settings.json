@@ -442,7 +442,7 @@
    "fieldname": "ai_prewrite_per_day",
    "fieldtype": "Int",
    "label": "Answers written ahead each day",
-   "description": "Each night Mwalimu answers the starter questions of published lessons (Explain simply, an example from home, quiz me, Kiswahili) with the fast, cheap providers first. Learners then get those answers at once, free of their daily limit. 0 turns this off."
+   "description": "Each night Mwalimu answers the starter questions of published lessons (Explain simply, an example from home, quiz me, Kiswahili) with the fast, cheap providers first. Learners then get those answers at once, free of their daily limit. The same number of quizzes a night get a reason for each answer and a similar question to try. 0 turns both off."
   },
   {
    "fieldname": "ai_lessons_per_day",

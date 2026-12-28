@@ -27,7 +27,8 @@
      "Jumping",
      "Pulling"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Pushing moves a thing away from you. Pulling brings it closer."
    },
    {
     "question": "Getting a bucket of water out of a well is...",
@@ -37,7 +38,8 @@
      "Skipping",
      "Rolling"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "You bring the bucket up towards you, so you are pulling."
    },
    {
     "question": "In tug of war, the teams...",
@@ -47,7 +49,8 @@
      "Swim",
      "Pull a rope"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "In tug of war each team pulls the rope towards its own side."
    },
    {
     "question": "Pushing and pulling make our bodies...",
@@ -57,7 +60,8 @@
      "Sick",
      "Weak"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Pushing and pulling make our muscles work, so they grow stronger."
    }
   ]
  },
@@ -88,7 +92,8 @@
      "Cat",
      "Rain"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "In \"tree\", the letters ee make one long sound."
    },
    {
     "question": "Which word has the 'oa' sound?",
@@ -98,7 +103,8 @@
      "Goat",
      "Train"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "In \"goat\", the letters oa make one long sound."
    },
    {
     "question": "Fill in: The ___ makes the seed grow.",
@@ -108,7 +114,8 @@
      "rain",
      "road"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Seeds need water to grow, and rain gives them water."
    },
    {
     "question": "When you speak, you should...",
@@ -118,7 +125,8 @@
      "Look at the listener and speak clearly",
      "Whisper very softly"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Looking at the listener and speaking clearly helps them to understand you."
    }
   ]
  },
@@ -149,7 +157,8 @@
      "To make them heavy",
      "To hide them"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "The sun dries the beddings, and its light helps to kill germs."
    },
    {
     "question": "A mosquito net protects us from...",
@@ -159,7 +168,8 @@
      "Rain",
      "Noise"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "The net keeps out mosquitoes, and some mosquitoes spread malaria."
    },
    {
     "question": "Which is a local material for making mats?",
@@ -169,7 +179,8 @@
      "Reeds or sisal",
      "Glass"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Reeds and sisal grow around us and can be woven into mats."
    },
    {
     "question": "What should we NOT keep in the bedroom?",
@@ -179,7 +190,8 @@
      "Food",
      "A mosquito net"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Food brings rats, ants and cockroaches into the bedroom."
    }
   ]
  },
@@ -210,7 +222,8 @@
      "Kwaheri",
      "Marahaba"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "\"Hamjambo?\" huulizwa watu wengi, nao hujibu \"Hatujambo\"."
    },
    {
     "question": "Tunamwambia nini mtu anayesafiri?",
@@ -220,7 +233,8 @@
      "Pole",
      "Safari njema"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "\"Safari njema\" humtakia msafiri safari nzuri na salama."
    },
    {
     "question": "Maamkuzi 'Mambo?' yanafaa kwa...",
@@ -230,7 +244,8 @@
      "Rafiki",
      "Mzazi"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "\"Mambo?\" ni salamu ya marafiki, si ya wakubwa."
    },
    {
     "question": "Tunamwambia nini mtu aliyekuwa akifanya kazi?",
@@ -240,7 +255,8 @@
      "Kwaheri",
      "Lala salama"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "\"Pole na kazi\" huonyesha kuwa unatambua bidii ya mtu."
    }
   ]
  },
@@ -271,7 +287,8 @@
      "3th",
      "3rd"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "We write 3 and the last two letters of \"third\": 3rd."
    },
    {
     "question": "Musa finished after Achieng, who was 1st. Musa was...",
@@ -281,7 +298,8 @@
      "3rd",
      "2nd"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Achieng was 1st. The next one to finish is 2nd."
    },
    {
     "question": "'Fifth' in symbols is...",
@@ -291,7 +309,8 @@
      "5st",
      "5nd"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "We write 5 and the last two letters of \"fifth\": 5th."
    },
    {
     "question": "Which day is the 5th school day of the week?",
@@ -301,7 +320,8 @@
      "Monday",
      "Wednesday"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Count from Monday: Monday 1st, Tuesday 2nd, Wednesday 3rd, Thursday 4th, Friday 5th."
    }
   ]
  }

@@ -105,6 +105,10 @@ Other checks: `npm run check` (Svelte), and `cargo test` in `client/src-tauri` (
   - Talks to the server and keeps a SQLite database on the device with lessons, quizzes, the learner's own records and an outbox of work done offline.
   - Stores device tokens in the OS keychain on Windows and macOS. On other platforms they are kept in the app's private database. Tokens are never exposed to the web view.
 - **Learner sync**: a learner's lessons and quizzes are downloaded and work without internet. Quiz attempts, lesson progress, practice and assignment hand-ins are saved locally first and sent when the device is online. The server re-marks quizzes, and replays are ignored.
+- **Quizzes** give a hint on top of the question, a short reason after each answer and, once the nightly job has written it, a similar question to try. A quiz left half done is kept on the device for a week. Questions are read aloud by themselves up to Grade 3, and by a button after that.
+- **Play and learn** (`client/src/components/play`) has things to touch for counting, fractions, shillings, the clock and the parts of a plant. A lesson on one of these topics shows it by itself (`gameFor` in `client/src/lib/play.js`). It all works offline.
+- **PP1 to Grade 3** get a simpler home with one lesson to start. A learner can show a new badge to their parent.
+- **Kiswahili** for the learner screens is in `client/src/lib/i18n.js` and `sw-learner.js`; a test fails when a text has no translation.
 - **Parents and teachers** use the server directly. Their last answers are cached, so screens still open offline, under an "Offline. Showing what was saved…" banner.
 - **Payment return links**: PayPal sends the parent back through `cbctutor://payment?tx=…`, which reopens the app on the payment screen.
 

@@ -99,6 +99,9 @@
               <div><b>{c.quiz_average_this_week != null ? Math.round(c.quiz_average_this_week) + '%' : '–'}</b><small>quiz average</small></div>
               <div><b style="font-size: 0.92rem; padding: 3px 0">{ago(c.last_active)}</b><small>last active</small></div>
             </div>
+            {#if c.badges?.length}
+              <div class="small">{first} wants to show you: {#each c.badges as b, i}{i ? ', ' : ''}{b.icon} <b>{b.name}</b>{/each}</div>
+            {/if}
             <a class="btn sm ghost" href={'#/child/' + enc(c.student)}>See {first}'s progress</a>
           </div>
         {/each}

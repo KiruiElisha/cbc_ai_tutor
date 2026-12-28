@@ -12,6 +12,7 @@
     assignment_submission: 'Assignment',
     practice_answers: 'Practice answers',
     ai_feedback: 'Tutor feedback',
+    badge_shared: 'Badge for your parent',
   }
 
   async function load() {

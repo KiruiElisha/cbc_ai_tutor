@@ -15,7 +15,7 @@ const METHOD = '/api/method/cbc_ai_tutor.api.'
 const TOKEN_ENDPOINTS = new Set([
   'auth.login', 'auth.learner_login', 'auth.signup_parent', 'auth.open_learner', 'signin.confirm_email_code', 'signin.exchange',
 ])
-const EVENT_KINDS = ['lesson_progress', 'quiz_attempt', 'assignment_submission', 'practice_answers', 'ai_feedback']
+const EVENT_KINDS = ['lesson_progress', 'quiz_attempt', 'assignment_submission', 'practice_answers', 'ai_feedback', 'badge_shared']
 const CONTENT = [
   ['strands', 'strand', 'course'],
   ['sub_strands', 'sub_strand', 'strand'],

@@ -26,7 +26,7 @@ REPLY = {
 }
 
 
-class TestWriteLesson(unittest.TestCase):
+class LessonCase(unittest.TestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
 		if not frappe.db.exists("Course", "CONTENTTEST Grade 4 Mathematics"):
@@ -64,6 +64,8 @@ class TestWriteLesson(unittest.TestCase):
 			name = content.write_lesson(self.sub.name)
 		return frappe.get_doc("Lesson", name), call
 
+
+class TestWriteLesson(LessonCase):
 	def test_the_lesson_lands_in_its_grade_sub_strand_as_a_draft(self):
 		lesson, call = self._write()
 		self.assertEqual(
@@ -169,3 +171,48 @@ class TestFreeLessonRun(unittest.TestCase):
 
 		written, _ = self._run([("SS-1", None, "G"), ("SS-2", None, "G")], rejected)
 		self.assertEqual(written, ["SS-1"])
+
+
+class TestReasons(LessonCase):
+	"""Why an answer is right, and a similar question to try, for quizzes that lack them."""
+
+	def _explain(self, quiz, rows):
+		answer = {"text": json.dumps({"questions": rows}), "provider": "test", "model": ""}
+		with patch("cbc_ai_tutor.ai.providers.complete", return_value=answer) as call:
+			return content.write_reasons(quiz, "Grade 4", "Fractions"), call
+
+	def _questions(self, quiz):
+		return [frappe.get_doc("Question", q.question_link) for q in frappe.get_doc("Quiz", quiz).question]
+
+	def test_the_reason_the_ai_gives_with_a_lesson_is_kept(self):
+		quiz = [{**q, "why": "Each piece is 1 of 4."} for q in REPLY["quiz"]]
+		lesson, _call = self._write({**REPLY, "quiz": quiz})
+		self.assertEqual(self._questions(lesson.quiz)[0].custom_explanation, "Each piece is 1 of 4.")
+
+	def test_missing_reasons_are_filled_once_and_reach_the_app(self):
+		from cbc_ai_tutor.api import curriculum
+
+		lesson, _call = self._write()
+		again = {"question": "One of 5 equal parts?", "options": ["1/5", "5", "1/2", "2/5"], "answer": 0}
+		rows = [
+			{"why": "One of four parts.", "again": again},
+			{"why": "The bottom number.", "again": {**again, "options": ["only", "two"]}},
+			{"why": "", "again": again},
+		]
+		written, call = self._explain(lesson.quiz, rows)
+		self.assertEqual(written, 3)
+		self.assertIn("1/4 (right)", call.call_args.args[1][0]["content"])
+		_quizzes, sent = curriculum.quizzes([lesson.quiz])
+		by_text = {q["question"]: q for q in sent}
+		first = by_text["What is one of four equal parts?"]
+		self.assertEqual((first["why"], first["similar"]["options"][0]), ("One of four parts.", "1/5"))
+		self.assertIsNone(by_text["In 3/5 the denominator is"]["similar"])
+		self.assertIsNone(by_text["Which is bigger?"]["why"])
+		# Nothing usable is remembered too, so the same quiz is not paid for every night.
+		self.assertEqual(self._explain(lesson.quiz, rows)[0], 0)
+
+	def test_a_reply_for_the_wrong_number_of_questions_changes_nothing(self):
+		lesson, _call = self._write()
+		with self.assertRaises(content.providers.AIBadReply):
+			self._explain(lesson.quiz, [{"why": "Only one."}])
+		self.assertIsNone(self._questions(lesson.quiz)[0].custom_explanation)

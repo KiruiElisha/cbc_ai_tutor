@@ -26,3 +26,18 @@ export function shuffle(list, seed) {
   }
   return out
 }
+
+/** What Mwalimu says about a score: getting better comes first, whatever the score. `before` is the best earlier one. */
+export function praise(score, before, pass = 50) {
+  if (score >= 100) return ['happy', 'Every answer right. Hongera!', {}]
+  if (before != null && score > before) return ['happy', 'You went from {a}% to {b}%. Your practice is working!', { a: Math.round(before), b: Math.round(score) }]
+  if (score >= pass) return ['happy', 'Well done. You understand this topic.', {}]
+  return ['calm', 'You finished the whole quiz. Read the reasons below, then try again.', {}]
+}
+
+/** A similar question from the server ({ question, options, answer, why }) as the screens show one. */
+export function similarQuestion(q) {
+  const s = q.similar
+  if (!s?.question || s.options?.length !== 4 || !(s.answer >= 0 && s.answer < 4)) return null
+  return { name: `${q.name}~similar`, question: s.question, why: s.why, options: s.options.map((text, i) => ({ id: String(i), text, is_correct: i === s.answer ? 1 : 0 })) }
+}

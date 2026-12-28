@@ -27,7 +27,7 @@ from frappe.utils import (
 	time_diff_in_seconds,
 )
 
-from cbc_ai_tutor.api import common, curriculum
+from cbc_ai_tutor.api import badges, common, curriculum
 
 SYNCED_TYPES = ("Lesson", "Strand", "Sub-strand", "Learning Outcome", "Quiz", "Question")
 MAX_EVENTS = 200
@@ -582,7 +582,16 @@ def handle_ai_feedback(student, scope, payload, event):
 	return {"doctype": "AI Tutor Interaction", "name": name}
 
 
+def handle_badge_shared(student, scope, payload, event):
+	"""A learner shows a badge to their parent, who sees it on the family screen."""
+	badge = cstr(payload.get("badge"))
+	if badge not in badges.BADGES:
+		raise SyncRejected("unknown_badge", _("That badge is not one of ours."))
+	return {"doctype": "CBC Learner Badge", "name": badges.share(student, badge, _when(event.get("at")))}
+
+
 HANDLERS = {
+	"badge_shared": handle_badge_shared,
 	"lesson_progress": handle_lesson_progress,
 	"quiz_attempt": handle_quiz_attempt,
 	"assignment_submission": handle_assignment_submission,

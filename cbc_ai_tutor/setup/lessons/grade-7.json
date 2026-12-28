@@ -26,7 +26,8 @@
      "Cow dung",
      "Polythene bags"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Polythene is a plastic. The small living things in soil cannot break it down."
    },
    {
     "question": "Old batteries should be...",
@@ -36,7 +37,8 @@
      "Burnt",
      "Thrown in a river"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Batteries hold poisonous metals, so they need special collection."
    },
    {
     "question": "Instead of too much chemical fertiliser, farmers can use...",
@@ -46,7 +48,8 @@
      "Engine oil",
      "Plastic waste"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Organic manure feeds the soil without filling it with extra chemicals."
    },
    {
     "question": "What should you do before using a pesticide?",
@@ -56,7 +59,8 @@
      "Read and follow the label",
      "Mix it with food"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "The label tells you how much to use and how to protect yourself."
    }
   ]
  },
@@ -87,7 +91,8 @@
      "Visual arts",
      "Performing arts"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Pottery makes things that we look at, so it is a visual art."
    },
    {
     "question": "Drama and dance are examples of...",
@@ -97,7 +102,8 @@
      "Performing arts",
      "Visual arts"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Drama and dance are performed in front of people."
    },
    {
     "question": "Which shows a link between sports and visual arts?",
@@ -107,7 +113,8 @@
      "Reading a novel",
      "Running alone"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "The jersey and logo are works of design, and the team uses them in sport."
    },
    {
     "question": "All three categories need...",
@@ -117,7 +124,8 @@
      "Laziness",
      "Creativity, discipline and practice"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Every category needs new ideas, hard work and regular practice."
    }
   ]
  },
@@ -148,7 +156,8 @@
      "What do you want?",
      "Who cares?"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "\"Pleased to meet you\" is a warm and polite answer."
    },
    {
     "question": "When introducing, we usually introduce...",
@@ -158,7 +167,8 @@
      "The older person to the younger",
      "Only ourselves"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Introducing the younger person to the older one shows respect for age."
    },
    {
     "question": "Which shows respect during an introduction?",
@@ -168,7 +178,8 @@
      "Looking at your phone",
      "Interrupting"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Standing up and making eye contact shows that you are paying attention to the person."
    },
    {
     "question": "Which is a polite way to ask a name?",
@@ -178,7 +189,8 @@
      "May I know your name, please?",
      "Name?"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "\"May I\" and \"please\" turn the question into a polite request."
    }
   ]
  },
@@ -209,7 +221,8 @@
      "Geography",
      "Chemistry"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Biology is the study of living things."
    },
    {
     "question": "Why iron rusts is studied in...",
@@ -219,7 +232,8 @@
      "Music",
      "Biology"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Rusting makes a new substance, and chemistry studies how substances change."
    },
    {
     "question": "Electricity and forces are studied in...",
@@ -229,7 +243,8 @@
      "Chemistry",
      "Biology"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Physics studies energy, forces and electricity."
    },
    {
     "question": "A scientist's tested guess is called a...",
@@ -239,7 +254,8 @@
      "Song",
      "Story"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "A hypothesis is a guess that a scientist can test with an experiment."
    }
   ]
  },
@@ -270,7 +286,8 @@
      "Hulala",
      "Hukatiza mazungumzo"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Kumtazama msemaji huonyesha kuwa unamsikiliza na kumheshimu."
    },
    {
     "question": "Unapojibu, unapaswa...",
@@ -280,7 +297,8 @@
      "Kupiga kelele",
      "Kubadilisha mada"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Jibu zuri hulenga kile kilichoulizwa."
    },
    {
     "question": "Neno lipi ni la adabu?",
@@ -290,7 +308,8 @@
      "Tafadhali",
      "Haraka!"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "\"Tafadhali\" hutumiwa kuomba kwa heshima."
    },
    {
     "question": "Katika mazungumzo, tunazungumza...",
@@ -300,7 +319,8 @@
      "Kwa zamu",
      "Bila kusikiliza"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Kuzungumza kwa zamu humpa kila mtu nafasi ya kusikika."
    }
   ]
  },
@@ -331,7 +351,8 @@
      "2",
      "9"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Every other even number can be divided by 2, so it has more than two factors."
    },
    {
     "question": "What is the total value of 8 in 583,406,129?",
@@ -341,7 +362,8 @@
      "80,000,000",
      "8,000,000"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "The 8 is in the ten millions place, so its value is 8 × 10,000,000 = 80,000,000."
    },
    {
     "question": "Round 583,706,129 to the nearest million.",
@@ -351,7 +373,8 @@
      "583,000,000",
      "590,000,000"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "The hundred thousands digit of 583,706,129 is 7. It is 5 or more, so we round up to 584,000,000."
    },
    {
     "question": "Which of these is a prime number?",
@@ -361,7 +384,8 @@
      "15",
      "21"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "13 has only two factors: 1 and 13."
    }
   ]
  },
@@ -393,7 +417,8 @@
      "Farming",
      "Swimming"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "A technical drawing shows the exact shape and size, so someone else can make the object."
    },
    {
     "question": "Which is a technical career?",
@@ -403,7 +428,8 @@
      "Electrician",
      "Footballer"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "An electrician uses technical skills to install and repair electrical systems."
    },
    {
     "question": "TVET colleges train people in...",
@@ -413,7 +439,8 @@
      "Only sports",
      "Only religion"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "TVET stands for Technical and Vocational Education and Training."
    },
    {
     "question": "Repairing instead of buying new helps to...",
@@ -423,7 +450,8 @@
      "Waste money",
      "Save money"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Repairing usually costs less than buying a new item."
    }
   ]
  },
@@ -454,7 +482,8 @@
      "Fears",
      "Abilities"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "An ability is something that you can do well."
    },
    {
     "question": "In SMART goals, 'T' stands for...",
@@ -464,7 +493,8 @@
      "Tired",
      "Tough"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Time-bound means that the goal has a date by which you will reach it."
    },
    {
     "question": "Which is a career related to Social Studies?",
@@ -474,7 +504,8 @@
      "Mechanic",
      "Plumber"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Journalists report on people, places and events, which Social Studies teaches."
    },
    {
     "question": "The best careers often combine abilities and...",
@@ -484,7 +515,8 @@
      "Interests",
      "Luck"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "You do well in work that you are good at and also enjoy."
    }
   ]
  }

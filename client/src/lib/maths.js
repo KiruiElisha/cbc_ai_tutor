@@ -4,6 +4,8 @@
  * learner asking "what is 3/4 + 1/2" gets an instant answer and no AI message is used.
  */
 
+import { t as word, tf } from './i18n.js'
+
 // ---- exact numbers: fractions kept as numerator / denominator ----
 
 const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b))
@@ -198,8 +200,8 @@ function question(topic, g, r) {
     case 'count': {
       const a = between(r, 1, g < 0 ? 5 : 15)
       const b = between(r, 1, 4)
-      return { prompt: `Start at ${a} and count on ${b}. Where do you stop?`, answer: a + b,
-        why: `${a} and ${b} more is ${a + b}.` }
+      return { prompt: tf('Start at {a} and count on {b}. Where do you stop?', { a, b }), answer: a + b,
+        why: tf('{a} and {b} more is {c}.', { a, b, c: a + b }) }
     }
     case 'add': {
       const a = between(r, 1, big), b = between(r, 1, big)
@@ -207,47 +209,47 @@ function question(topic, g, r) {
     }
     case 'subtract': {
       const a = between(r, 2, big), b = between(r, 1, a)
-      return { prompt: `${a} − ${b} = ?`, answer: a - b, why: `${a} − ${b} = ${a - b}. Check: ${a - b} + ${b} = ${a}.` }
+      return { prompt: `${a} − ${b} = ?`, answer: a - b, why: `${a} − ${b} = ${a - b}. ${word('Check')}: ${a - b} + ${b} = ${a}.` }
     }
     case 'times': {
       const a = between(r, 2, g <= 3 ? 5 : 12), b = between(r, 2, 12)
-      return { prompt: `${a} × ${b} = ?`, answer: a * b, why: `${a} groups of ${b} make ${a * b}.` }
+      return { prompt: `${a} × ${b} = ?`, answer: a * b, why: tf('{a} groups of {b} make {c}.', { a, b, c: a * b }) }
     }
     case 'divide': {
       const b = between(r, 2, 12), q = between(r, 2, 12)
-      return { prompt: `${b * q} ÷ ${b} = ?`, answer: q, why: `${b} × ${q} = ${b * q}, so ${b * q} ÷ ${b} = ${q}.` }
+      return { prompt: `${b * q} ÷ ${b} = ?`, answer: q, why: tf('{b} × {q} = {n}, so {n} ÷ {b} = {q}.', { b, q, n: b * q }) }
     }
     case 'fractions': {
       const d = [2, 3, 4, 5, 6, 8, 10][between(r, 0, 6)]
       const a = between(r, 1, d - 1), b = between(r, 1, d - 1)
       const sum = frac(a + b, d)
       return { prompt: `${a}/${d} + ${b}/${d} = ?`, answer: show(sum),
-        why: `Same denominator, so add the tops: ${a} + ${b} = ${a + b}. That is ${a + b}/${d} = ${show(sum)}.` }
+        why: tf('Same denominator, so add the tops: {a} + {b} = {c}. That is {c}/{d} = {e}.', { a, b, c: a + b, d, e: show(sum) }) }
     }
     case 'decimals': {
       const a = between(r, 1, 99) / 10, b = between(r, 1, 99) / 10
       const ans = Math.round((a + b) * 10) / 10
-      return { prompt: `${a} + ${b} = ?`, answer: ans, why: `Line up the decimal points: ${a} + ${b} = ${ans}.` }
+      return { prompt: `${a} + ${b} = ?`, answer: ans, why: tf('Line up the decimal points: {a} + {b} = {c}.', { a, b, c: ans }) }
     }
     case 'percent': {
       const p = [10, 20, 25, 50, 75][between(r, 0, 4)], n = between(r, 2, 40) * 20
-      return { prompt: `What is ${p}% of ${n}?`, answer: (p * n) / 100,
-        why: `${p}% means ${p} out of 100: ${p}/100 × ${n} = ${(p * n) / 100}.` }
+      return { prompt: tf('What is {p}% of {n}?', { p, n }), answer: (p * n) / 100,
+        why: tf('{p}% means {p} out of 100: {p}/100 × {n} = {c}.', { p, n, c: (p * n) / 100 }) }
     }
     case 'money': {
       const price = between(r, 2, 40) * 5, paid = Math.ceil((price + 1) / 50) * 50
-      return { prompt: `A mandazi costs KES ${price}. You pay KES ${paid}. How much change do you get?`,
-        answer: paid - price, why: `${paid} − ${price} = ${paid - price}. The change is KES ${paid - price}.` }
+      return { prompt: tf('A mandazi costs KES {price}. You pay KES {paid}. How much change do you get?', { price, paid }),
+        answer: paid - price, why: tf('{paid} − {price} = {c}. The change is KES {c}.', { paid, price, c: paid - price }) }
     }
     case 'equations': {
       const x = between(r, 1, 15), a = between(r, 2, 9), b = between(r, 1, 30)
-      return { prompt: `Solve for x: ${a}x + ${b} = ${a * x + b}`, answer: x,
-        why: `Take away ${b} from both sides: ${a}x = ${a * x}. Divide by ${a}: x = ${x}.` }
+      return { prompt: `${word('Solve for x')}: ${a}x + ${b} = ${a * x + b}`, answer: x,
+        why: tf('Take away {b} from both sides: {a}x = {c}. Divide by {a}: x = {x}.', { a, b, x, c: a * x }) }
     }
     case 'integers': {
       const a = between(r, -20, 20), b = between(r, -20, 20)
       const shown = b < 0 ? `(${b})` : b
-      return { prompt: `${a} + ${shown} = ?`, answer: a + b, why: `Start at ${a} on the number line and move ${b < 0 ? 'left' : 'right'} ${Math.abs(b)}: ${a + b}.` }
+      return { prompt: `${a} + ${shown} = ?`, answer: a + b, why: tf(b < 0 ? 'Start at {a} on the number line and move left {b}: {c}.' : 'Start at {a} on the number line and move right {b}: {c}.', { a, b: Math.abs(b), c: a + b }) }
     }
   }
   throw new Error('unknown topic ' + topic)

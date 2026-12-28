@@ -2,6 +2,7 @@
   import { onMount, onDestroy, tick } from 'svelte'
   import { app, queue, toast } from '../../lib/app.svelte.js'
   import { api, get } from '../../lib/tauri.js'
+  import { askMwalimu } from '../../lib/ask.js'
   import { go, enc } from '../../lib/router.svelte.js'
   import { ago, tutorHtml } from '../../lib/format.js'
   import * as L from '../../lib/learner.js'
@@ -190,41 +191,23 @@
     timer = setInterval(() => waited++, 1000)
     scroll()
     const styles = [style, spoken && readAloud ? 'voice' : null].filter(Boolean).join(',')
-    // The answer appears as it is written: the server keeps the text so far, and we ask for it
-    // twice a second until the full answer comes back.
-    const stream = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random())).slice(0, 36)
     draft = ''
-    let polling = true
     let answered = false
-    const poll = async () => {
-      while (polling) {
-        await new Promise((r) => setTimeout(r, 500))
-        if (!polling) break
-        try {
-          const part = await get('tutor.partial', { stream })
-          if (polling && part?.text && part.text.length > draft.length) {
-            // Settle on the start of the answer, then leave the page still for reading.
-            const starting = !draft
-            draft = part.text
-            if (starting) scroll('start')
-          }
-        } catch {
-          /* the full answer still comes back from ask */
-        }
-      }
-    }
-    poll()
     try {
-      const res = await api('tutor.ask', {
+      const question = {
         message,
         conversation,
         lesson: lesson?.name || null,
         assignment: params.assignment || null,
         style: styles || null,
-        stream,
         image: sentPhoto?.dataUrl || null,
+      }
+      const res = await askMwalimu(question, (soFar) => {
+        // Settle on the start of the answer, then leave the page still for reading.
+        const starting = !draft
+        draft = soFar
+        if (starting) scroll('start')
       })
-      polling = false
       conversation = res.conversation
       quota = res.quota
       const reply = { me: false, text: res.answer, interaction: res.interaction }
@@ -239,7 +222,6 @@
       text = message
       photo = sentPhoto
     } finally {
-      polling = false
       draft = ''
       busy = false
       clearInterval(timer)

@@ -26,7 +26,8 @@
      "Plastic bags",
      "Dry leaves"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Plastic does not rot, so it never turns into manure."
    },
    {
     "question": "Why do we sprinkle water on a compost heap?",
@@ -36,7 +37,8 @@
      "To wash it away",
      "To stop it rotting"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "The tiny living things that rot the heap need some water to work."
    },
    {
     "question": "What goes at the bottom of the heap?",
@@ -46,7 +48,8 @@
      "Water only",
      "Plastic"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Dry stalks leave spaces at the bottom, so air can get in and water can drain."
    },
    {
     "question": "Compost manure helps crops because it...",
@@ -56,7 +59,8 @@
      "Poisons plants",
      "Makes the soil dry"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Compost adds plant food to the soil, and crops use it to grow."
    }
   ]
  },
@@ -87,7 +91,8 @@
      "From a tap",
      "From the school"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "The story says that Juma went to the river to fetch water."
    },
    {
     "question": "Which word starts with the /r/ sound?",
@@ -97,7 +102,8 @@
      "Rice",
      "Light"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Say \"rice\" slowly. The first sound you hear is /r/."
    },
    {
     "question": "What did Juma do in the afternoon?",
@@ -107,7 +113,8 @@
      "Cooked",
      "Slept"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "The story says that Juma played football in the afternoon."
    },
    {
     "question": "Which is a good listening habit?",
@@ -117,7 +124,8 @@
      "Playing with a pen",
      "Looking away"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Looking at the speaker helps you to pay attention."
    }
   ]
  },
@@ -148,7 +156,8 @@
      "Tada",
      "Paka"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Neno \"dada\" linaanza kwa sauti d."
    },
    {
     "question": "'Tamu' na 'damu' zinatofautiana kwa sauti...",
@@ -158,7 +167,8 @@
      "ch na j",
      "p na b"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Maneno haya yanafanana isipokuwa sauti ya kwanza: t na d."
    },
    {
     "question": "Kitanzandimi husaidia...",
@@ -168,7 +178,8 @@
      "Kuhesabu",
      "Kuimba"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Kurudia sauti zinazokaribiana huzoeza ulimi kutamka vizuri."
    },
    {
     "question": "'Nyumba yangu haina mlango.' Jibu ni...",
@@ -178,7 +189,8 @@
      "Kivuli",
      "Jua"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Yai halina mlango wala dirisha, lakini kifaranga hukaa ndani yake."
    }
   ]
  },
@@ -209,7 +221,8 @@
      "40",
      "4"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "The 4 is in the hundreds place of 36,452, so its value is 4 × 100 = 400."
    },
    {
     "question": "Round 347 to the nearest ten.",
@@ -219,7 +232,8 @@
      "300",
      "400"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "The ones digit of 347 is 7. It is 5 or more, so we round up to 350."
    },
    {
     "question": "Which list is from smallest to biggest?",
@@ -229,7 +243,8 @@
      "654, 645, 465",
      "465, 645, 654"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Compare the hundreds first: 4 is less than 6. Then compare the tens: 645 is less than 654."
    },
    {
     "question": "Which number is a factor of 12?",
@@ -239,7 +254,8 @@
      "8",
      "7"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "6 × 2 = 12, so 6 divides 12 with nothing left over."
    }
   ]
  },
@@ -271,7 +287,8 @@
      "Roots",
      "Stem"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Leaves use sunlight, air and water to make food for the plant."
    },
    {
     "question": "Roots take in water and also...",
@@ -281,7 +298,8 @@
      "Hold the plant in the soil",
      "Make seeds"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Roots spread in the soil, so wind and rain do not easily knock the plant down."
    },
    {
     "question": "Which shows that plants are living things?",
@@ -291,7 +309,8 @@
      "They cannot grow",
      "They do not respond"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "All living things grow and reproduce, and plants do both."
    },
    {
     "question": "Which part of a plant makes seeds?",
@@ -301,7 +320,8 @@
      "Leaf",
      "Stem"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Seeds form in the flower after pollination."
    }
   ]
  },
@@ -333,7 +353,8 @@
      "West",
      "East"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "The sun rises in the East and sets in the West."
    },
    {
     "question": "On most maps, North is...",
@@ -343,7 +364,8 @@
      "On the left",
      "At the top"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Most maps are drawn with North at the top so that everyone reads them the same way."
    },
    {
     "question": "Facing North, West is on your...",
@@ -353,7 +375,8 @@
      "Right",
      "Front"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "When you face North, East is on your right and West is on your left."
    },
    {
     "question": "How many cardinal points are there?",
@@ -363,7 +386,8 @@
      "Two",
      "Eight"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "The four cardinal points are North, South, East and West."
    }
   ]
  }
