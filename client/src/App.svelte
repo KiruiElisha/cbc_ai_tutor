@@ -43,6 +43,7 @@
   import { app, toasts, refreshState, syncNow, startAutoSync, stopAutoSync, toast } from './lib/app.svelte.js'
   import { call, errorText } from './lib/tauri.js'
   import { router, go } from './lib/router.svelte.js'
+  import Icon from './components/Icon.svelte'
   import Loading from './components/Loading.svelte'
 
   import Welcome from './screens/auth/Welcome.svelte'
@@ -100,24 +101,24 @@
 
   const navs = {
     Learner: [
-      ['/', '🏠', 'Learn'],
-      ['/tutor', '💬', 'Mwalimu'],
-      ['/work', '📝', 'Assignments'],
-      ['/progress', '⭐', 'Progress'],
-      ['/settings', '⚙️', 'More'],
+      ['/', 'home', 'Learn'],
+      ['/tutor', 'chat', 'Mwalimu'],
+      ['/work', 'work', 'Assignments'],
+      ['/progress', 'star', 'Progress'],
+      ['/settings', 'more', 'More'],
     ],
     Parent: [
-      ['/', '👨‍👩‍👧', 'Children'],
-      ['/plans', '💳', 'Plan'],
-      ['/messages', '✉️', 'Messages'],
-      ['/settings', '⚙️', 'More'],
+      ['/', 'family', 'Children'],
+      ['/plans', 'card', 'Plan'],
+      ['/messages', 'mail', 'Messages'],
+      ['/settings', 'more', 'More'],
     ],
     Teacher: [
-      ['/', '🏫', 'Home'],
-      ['/students', '👧', 'Learners'],
-      ['/assignments', '📝', 'Assignments'],
-      ['/inbox', '✉️', 'Parents'],
-      ['/settings', '⚙️', 'More'],
+      ['/', 'school', 'Home'],
+      ['/students', 'family', 'Learners'],
+      ['/assignments', 'work', 'Assignments'],
+      ['/inbox', 'mail', 'Parents'],
+      ['/settings', 'more', 'More'],
     ],
   }
 
@@ -185,7 +186,7 @@
     <aside class="side">
       <div class="brand"><img src={import.meta.env.BASE_URL + 'logo.svg'} alt="" /> CBC Tutor</div>
       {#each nav as [path, icon, label]}
-        <a class="nav-link" class:on={current === path} href={'#' + path}><span class="ico">{icon}</span>{t(label)}</a>
+        <a class="nav-link" class:on={current === path} href={'#' + path}><span class="ico"><Icon name={icon} /></span>{t(label)}</a>
       {/each}
       <div class="grow"></div>
       <div class="small muted" style="padding: 0 12px">
@@ -198,7 +199,7 @@
     </div>
     <nav class="bottom">
       {#each nav as [path, icon, label]}
-        <a class="nav-link grow" class:on={current === path} href={'#' + path}><span class="ico">{icon}</span>{t(label)}</a>
+        <a class="nav-link grow" class:on={current === path} href={'#' + path}><span class="ico"><Icon name={icon} /></span>{t(label)}</a>
       {/each}
     </nav>
   </div>

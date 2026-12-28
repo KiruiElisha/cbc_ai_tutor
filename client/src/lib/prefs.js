@@ -1,9 +1,10 @@
 /**
- * How this device shows the app: light or dark, text size and language. Kept on the device
+ * How this device shows the app: light or dark, text size, language and how fast
+ * Mwalimu reads. Kept on the device
  * (a phone shared by siblings keeps one setting) and applied before the first screen draws.
  */
 const KEY = 'cbc:prefs'
-const DEFAULTS = { theme: 'auto', text: 'normal', lang: 'en' }
+const DEFAULTS = { theme: 'auto', text: 'normal', lang: 'en', voiceSpeed: 'normal' }
 
 export function prefs() {
   try {

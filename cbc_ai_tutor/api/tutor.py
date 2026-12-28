@@ -11,7 +11,7 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, cstr, md_to_html, now_datetime, strip_html
 
-from cbc_ai_tutor.ai import providers, reuse
+from cbc_ai_tutor.ai import providers, reuse, voice
 from cbc_ai_tutor.api import common, sync
 
 MAX_MESSAGE = 2000
@@ -406,6 +406,28 @@ def partial(stream: str) -> dict:
 	it word by word while `ask` is still running."""
 	student = common.current_learner()
 	return {"text": frappe.cache.get_value(_stream_key(student, stream)) or ""}
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=60, seconds=60)
+def speech(interaction: str, part: int = 0) -> dict:
+	"""One part of an answer in Mwalimu's natural voice, with the words of every part so the app
+	can read on by itself. Only the learner's own answers are spoken. Without a voice set up,
+	`audio` is None and the app uses the device's voice."""
+	student = common.current_learner()
+	conf = voice.config()
+	if not conf:
+		return {"audio": None}
+	_require_ai(student, quota=False)
+	answer = frappe.db.get_value(
+		"AI Tutor Interaction", {"name": cstr(interaction), "student": student}, "ai_response"
+	)
+	texts = voice.parts(answer)
+	part = cint(part)
+	if not 0 <= part < len(texts):
+		raise frappe.DoesNotExistError(_("That answer was not found."))
+	grade = frappe.db.get_value("Student", student, "custom_grade")
+	return {**voice.speech(texts[part], grade, conf), "texts": texts}
 
 
 @frappe.whitelist()

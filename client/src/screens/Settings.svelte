@@ -8,6 +8,8 @@
   import Modal from '../components/Modal.svelte'
   import ParentGate from '../components/ParentGate.svelte'
   import { hasPin, clearPin } from '../lib/parentPin.js'
+  import VoiceSettings from '../components/VoiceSettings.svelte'
+  import { canSpeak } from '../lib/voice.js'
   import { prefs, setPref } from '../lib/prefs.js'
 
   let role = $derived(app.session?.role || null)
@@ -155,6 +157,7 @@
         {/each}
       </div>
     </div>
+    {#if canSpeak && role === 'Learner'}<VoiceSettings />{/if}
     <p class="small muted" style="margin: 0">Kiswahili covers the learner's screens: menus, lessons, quizzes, practice and Mwalimu. Mwalimu answers in Kiswahili when asked in Kiswahili.</p>
   </div>
 

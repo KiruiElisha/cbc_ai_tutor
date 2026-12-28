@@ -14,6 +14,7 @@
     "build:web": "vite build --mode web --base /assets/cbc_ai_tutor/learn/ --outDir ../cbc_ai_tutor/public/learn --emptyOutDir && node scripts/web-page.mjs"
   },
   "dependencies": {
+    "@fontsource/andika": "^6.0.1",
     "@tauri-apps/api": "^2.12.4",
     "@tauri-apps/plugin-deep-link": "^2.6.3",
     "@tauri-apps/plugin-opener": "^2.7.2",

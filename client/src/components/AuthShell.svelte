@@ -8,13 +8,7 @@
   <aside class="auth-side" aria-hidden="true">
     <img src={import.meta.env.BASE_URL + 'logo.svg'} alt="" />
     <h2>CBC Tutor</h2>
-    <p>Lessons, quizzes and Mwalimu the AI tutor for every CBC grade, Grade 1 to 9.</p>
-    <ul>
-      <li>📚 Lessons in every learning area</li>
-      <li>📝 Quizzes that mark themselves</li>
-      <li>📶 Keeps working offline</li>
-      <li>👨‍👩‍👧 Parents follow progress</li>
-    </ul>
+    <p>Lessons, quizzes and Mwalimu the AI tutor for Grade 1 to 9. Saved lessons open without internet.</p>
   </aside>
   <div class="auth-main">
     {@render children()}

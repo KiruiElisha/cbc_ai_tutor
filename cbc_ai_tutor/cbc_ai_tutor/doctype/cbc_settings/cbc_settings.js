@@ -30,6 +30,19 @@ frappe.ui.form.on("CBC Settings", {
 					});
 				});
 		});
+		if (frm.doc.voice_enabled) {
+			frm.add_custom_button(__("Hear Mwalimu"), () => {
+				frappe
+					.call({
+						method: "cbc_ai_tutor.ai.voice.check",
+						freeze: true,
+						freeze_message: __("Mwalimu is speaking…"),
+					})
+					.then(({ message }) => {
+						new Audio(`data:${message.mime};base64,${message.audio}`).play();
+					});
+			});
+		}
 		frm.add_custom_button(__("AI usage"), () => {
 			// Answers, tokens and cost by provider for the last 30 days, and how each one is doing now.
 			frappe
