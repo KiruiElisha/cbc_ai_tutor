@@ -1,10 +1,13 @@
 """A curriculum CSV builds strands, sub-strands and outcomes once, in the order of the file."""
 
+import csv
+import re
 import unittest
 
 import frappe
 
-from cbc_ai_tutor.setup.curriculum import import_text
+from cbc_ai_tutor.patches import separate_human_excretory_system
+from cbc_ai_tutor.setup.curriculum import BUNDLED, import_text
 
 GRADE = "CURRTEST 4"
 CSV = f"""grade,learning_area,strand,sub_strand,outcome,competency,scope
@@ -61,3 +64,60 @@ class TestCurriculumImport(unittest.TestCase):
 	def test_a_row_missing_its_strand_names_the_row_and_column(self):
 		with self.assertRaisesRegex(frappe.ValidationError, "Row 2 has no strand"):
 			import_text(f"grade,learning_area,strand,sub_strand\n{GRADE},Maths,,Counting\n")
+
+	def test_the_misfiled_grade_7_outcomes_move_to_their_own_sub_strand(self):
+		subject = "Grade 7 Integrated Science"
+		skin = "Identify parts of human skin and their functions"
+		frappe.db.delete("Strand", {"subject": subject})
+		import_text(
+			"grade,learning_area,strand,sub_strand,outcome\n"
+			f"Grade 7,Integrated Science,Living things,Human reproductive system,{skin}\n"
+			"Grade 7,Integrated Science,Living things,Human reproductive system,Describe adolescence\n"
+		)
+		strand = frappe.db.get_value("Strand", {"subject": subject})
+		old = frappe.db.get_value("Sub-strand", {"strand": strand})
+		separate_human_excretory_system.execute()
+		separate_human_excretory_system.execute()
+		new = frappe.get_all(
+			"Sub-strand", {"strand": strand, "name1": "Human Excretory System"}, pluck="name"
+		)
+		self.assertEqual(len(new), 1)
+		outcomes = {
+			sub: frappe.get_all("Learning Outcome", {"sub_strand": sub}, pluck="description")
+			for sub in (old, new[0])
+		}
+		self.assertEqual(outcomes, {old: ["Describe adolescence"], new[0]: [skin]})
+
+
+class TestBundledCurriculum(unittest.TestCase):
+	"""The files shipped with the app."""
+
+	@classmethod
+	def setUpClass(cls):
+		cls.rows = []
+		for file in sorted(BUNDLED.glob("*.csv")):
+			with file.open(encoding="utf-8") as f:
+				cls.rows += csv.DictReader(f)
+
+	def test_no_grade_is_missing_its_languages_or_mathematics(self):
+		areas = {(row["grade"], row["learning_area"]) for row in self.rows}
+		wanted = {
+			(grade, area)
+			for grade in ("PP1", "PP2")
+			for area in ("Language Activities", "Mathematical Activities")
+		}
+		for number in range(1, 10):
+			wanted |= {(f"Grade {number}", area) for area in ("English", "Kiswahili", "Mathematics")}
+		wanted |= {("Grade 10", area) for area in ("English", "Kiswahili", "Core Mathematics")}
+		self.assertEqual(wanted - areas, set())
+
+	def test_no_outcome_is_listed_twice_or_carries_text_from_another_column(self):
+		new = [row for row in self.rows if row["grade"] in ("PP1", "PP2", "Grade 10")]
+		keys = [
+			tuple(row[c] for c in ("grade", "learning_area", "strand", "sub_strand", "outcome"))
+			for row in new
+		]
+		self.assertEqual(len(keys), len(set(keys)))
+		stray = re.compile(r"[\ue000-\uf8ff●•]|\(\d+ lessons|By the end|learner is guided", re.IGNORECASE)
+		self.assertEqual([key for key in keys if any(stray.search(text) for text in key)], [])
+		self.assertEqual([key for key in keys if len(key[3]) > 140 or not key[4]], [])
