@@ -316,6 +316,21 @@ export async function speak(text, { lang, natural } = {}) {
 }
 
 /**
+ * Read short pieces one after the other, such as a question and its answers: `onItem(i)` gets the
+ * index of the one being said, then -1. Resolves when done or stopped.
+ */
+export async function speakList(items, { lang = 'en-KE', onItem } = {}) {
+  stopSpeaking()
+  const id = run
+  for (let i = 0; i < items.length; i++) {
+    onItem?.(i)
+    await sayOnDevice(id, speechText(items[i], lang.startsWith('sw')), lang)
+    if (id !== run) return
+  }
+  onItem?.(-1)
+}
+
+/**
  * Read text aloud word by word for read-along: `onWord(i)` gets the index of the word being
  * said (in `text.split(/\s+/)`), so the screen can light it up. Resolves when done or stopped.
  */

@@ -26,7 +26,8 @@
      "Brings flies",
      "Kills crops"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Mulch covers the soil, so the sun does not dry it quickly."
    },
    {
     "question": "Which can go into an organic waste pit?",
@@ -36,7 +37,8 @@
      "Vegetable peelings",
      "Glass bottles"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Vegetable peelings rot and turn into plant food. Plastic, glass and metal do not."
    },
    {
     "question": "Why cover each layer with soil?",
@@ -46,7 +48,8 @@
      "To make it heavy",
      "To make it smell"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Soil on top hides the waste, so flies stay away and there is less smell."
    },
    {
     "question": "Which sign shows soil needs improving?",
@@ -56,7 +59,8 @@
      "Weak yellow crops",
      "Dark crumbly soil"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Crops turn yellow and weak when the soil does not have enough plant food."
    }
   ]
  },
@@ -87,7 +91,8 @@
      "Farmers keep animals",
      "Water is precious, so we must not waste it"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "All the details in the passage help to explain why we must not waste water."
    },
    {
     "question": "Where is the main idea often found?",
@@ -97,7 +102,8 @@
      "In the first or last sentence",
      "In the title only"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Writers often tell you the main idea at the start or repeat it at the end."
    },
    {
     "question": "Which is a detail from the passage?",
@@ -107,7 +113,8 @@
      "Water is a story",
      "Water is precious"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "A detail gives more information about the main idea. This one tells who needs water."
    },
    {
     "question": "Saying the whole passage in one sentence is called...",
@@ -117,7 +124,8 @@
      "Guessing",
      "Shouting"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "A summary gives the main idea in a few words."
    }
   ]
  },
@@ -148,7 +156,8 @@
      "Vuma",
      "Funa"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "\"Vuna\" ni kukusanya mazao yaliyokomaa shambani."
    },
    {
     "question": "'Saa' na 'zaa' zinatofautiana kwa sauti...",
@@ -158,7 +167,8 @@
      "th na dh",
      "l na r"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Maneno haya yanafanana isipokuwa sauti ya kwanza: s na z."
    },
    {
     "question": "Ni neno lipi lina sauti 'dh'?",
@@ -168,7 +178,8 @@
      "Dhahabu",
      "Thamani"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Neno \"dhahabu\" linaanza kwa sauti dh."
    },
    {
     "question": "'Popo mbili zavuka mto.' Jibu ni...",
@@ -178,7 +189,8 @@
      "Ndege",
      "Macho"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Macho ni mawili, na huona hata ng'ambo ya mto bila kusogea."
    }
   ]
  },
@@ -210,7 +222,8 @@
      "Stamen",
      "Petal"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "The stamen is the male part of the flower, and it makes pollen."
    },
    {
     "question": "Which is a non-flowering plant?",
@@ -220,7 +233,8 @@
      "Bean",
      "Mango"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Ferns never have flowers. They grow from tiny spores."
    },
    {
     "question": "Bright petals help a flower to...",
@@ -230,7 +244,8 @@
      "Hide from insects",
      "Store water"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Insects see bright petals, come to the flower and carry its pollen away."
    },
    {
     "question": "After pollination, the ovary grows into a...",
@@ -240,7 +255,8 @@
      "Petal",
      "Leaf"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "The ovary holds the young seeds, and it grows into the fruit around them."
    }
   ]
  },
@@ -272,7 +288,8 @@
      "Title",
      "Key"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "The key, also called a legend, lists every symbol and what it stands for."
    },
    {
     "question": "On a scale of 1 cm : 1 km, towns 5 cm apart are...",
@@ -282,7 +299,8 @@
      "1 km apart",
      "50 km apart"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Each 1 cm on the map is 1 km on the ground, so 5 cm is 5 km."
    },
    {
     "question": "Which element shows direction?",
@@ -292,7 +310,8 @@
      "Compass",
      "Frame"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "The compass shows where North is, so you can find the other directions."
    },
    {
     "question": "A map shows a place as seen from...",
@@ -302,7 +321,8 @@
      "Below",
      "Above"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "A map is drawn as if you were a bird looking down."
    }
   ]
  }

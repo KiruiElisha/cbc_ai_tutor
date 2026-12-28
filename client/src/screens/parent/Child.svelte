@@ -202,6 +202,13 @@
       </section>
     {/if}
 
+    {#if r.badges?.length}
+      <div class="card" style="margin-bottom: 14px">
+        <h3>Badges {r.learner.first_name || 'your child'} showed you</h3>
+        <div class="row wrap" style="gap: 8px">{#each r.badges as b}<span class="pill">{b.icon} {b.name} · {date(b.date)}</span>{/each}</div>
+      </div>
+    {/if}
+
     <div class="tabs">
       <button class="tab" class:on={tab === 'areas'} onclick={() => (tab = 'areas')}>Learning areas</button>
       <button class="tab" class:on={tab === 'school'} onclick={() => (tab = 'school')}>School work</button>

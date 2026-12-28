@@ -27,7 +27,8 @@
      "Maize alone on bare soil",
      "Burnt grass"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Sweet potato vines spread over the ground and hold the soil when it rains."
    },
    {
     "question": "Deep, wide ditches made by running water are...",
@@ -37,7 +38,8 @@
      "Gully erosion",
      "Sheet erosion"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Gullies are the deep, wide ditches that running water cuts into the land."
    },
    {
     "question": "On a slope, we should dig and plant...",
@@ -47,7 +49,8 @@
      "Only at the top",
      "Nowhere"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Rows across the slope slow the water down, so it carries away less soil."
    },
    {
     "question": "Soil erosion carries away...",
@@ -57,7 +60,8 @@
      "Top soil",
      "Water"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Top soil lies on the surface, so wind and water take it first."
    }
   ]
  },
@@ -88,7 +92,8 @@
      "Dani",
      "Jaa"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "\"Njia\" ni neno lenye maana sawa na \"barabara\"."
    },
    {
     "question": "'Ngoma' na 'goma' zinatofautiana kwa sauti...",
@@ -98,7 +103,8 @@
      "j na nj",
      "g na ng"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Maneno haya yanafanana isipokuwa sauti ya kwanza: g na ng."
    },
    {
     "question": "Hamu ya kula chakula ni...",
@@ -108,7 +114,8 @@
      "Ndani",
      "Njaa"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "\"Njaa\" ni hali ya kuhitaji chakula."
    },
    {
     "question": "'Ana meno lakini hali.' Jibu ni...",
@@ -118,7 +125,8 @@
      "Mtoto",
      "Simba"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Kitana kina meno ya kuchana nywele, lakini hakili."
    }
   ]
  },
@@ -149,7 +157,8 @@
      "800,000",
      "800"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "The 8 is in the ten thousands place, so its value is 8 × 10,000 = 80,000."
    },
    {
     "question": "Round 46,780 to the nearest thousand.",
@@ -159,7 +168,8 @@
      "47,000",
      "46,000"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "The hundreds digit of 46,780 is 7. It is 5 or more, so we round up to 47,000."
    },
    {
     "question": "What is the square of 9?",
@@ -169,7 +179,8 @@
      "18",
      "81"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "The square of 9 is 9 × 9 = 81."
    },
    {
     "question": "How do we write 72,405 in words?",
@@ -179,7 +190,8 @@
      "Seventy-two thousand, four hundred and five",
      "Seven thousand, two hundred and forty-five"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "72 thousands is \"seventy-two thousand\", and 405 is \"four hundred and five\"."
    }
   ]
  },
@@ -210,7 +222,8 @@
      "Yeast",
      "Mould"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Yeast makes a gas, and the bubbles of gas make the dough rise."
    },
    {
     "question": "Fungi get their food by...",
@@ -220,7 +233,8 @@
      "Drinking only water",
      "Making it from sunlight"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Fungi have no green colouring to make food, so they feed on other things."
    },
    {
     "question": "Which disease is caused by a fungus?",
@@ -230,7 +244,8 @@
      "Ringworm",
      "Broken bone"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Ringworm is a skin disease, and a fungus causes it."
    },
    {
     "question": "What should you do with mouldy bread?",
@@ -240,7 +255,8 @@
      "Eat it quickly",
      "Give it to a friend"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Mould can make you sick, and its threads grow deeper than you can see."
    }
   ]
  },
@@ -271,7 +287,8 @@
      "Ethiopia",
      "Somalia"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Uganda shares a border with Kenya on the west side."
    },
    {
     "question": "Lines that run from east to west around the Earth are...",
@@ -281,7 +298,8 @@
      "Borders",
      "Rivers"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Latitudes run from east to west. Longitudes run from north to south."
    },
    {
     "question": "The Equator passes through Kenya and...",
@@ -291,7 +309,8 @@
      "Tanzania",
      "Uganda"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "The Equator crosses both Kenya and Uganda."
    },
    {
     "question": "Which is one of the smallest countries in Eastern Africa?",
@@ -301,7 +320,8 @@
      "Ethiopia",
      "Tanzania"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Rwanda is much smaller than countries such as Kenya and Tanzania."
    }
   ]
  }

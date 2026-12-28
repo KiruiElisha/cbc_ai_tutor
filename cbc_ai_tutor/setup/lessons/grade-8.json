@@ -27,7 +27,8 @@
      "Uphill",
      "Away from the farm"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "\"Fanya juu\" means \"throw it up\": the soil is thrown uphill to make a ridge."
    },
    {
     "question": "Stone-filled wire baskets used in gullies are...",
@@ -37,7 +38,8 @@
      "Mulch",
      "Terraces"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Gabions are wire baskets full of stones. They slow the water in a gully."
    },
    {
     "question": "Growing trees together with crops is called...",
@@ -47,7 +49,8 @@
      "Overgrazing",
      "Agroforestry"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "\"Agro\" is about farming and \"forestry\" is about trees. Agroforestry joins the two."
    },
    {
     "question": "Which is a biological conservation measure?",
@@ -57,7 +60,8 @@
      "Grass strips",
      "Cut-off drains"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Biological measures use living plants, and grass is a plant."
    }
   ]
  },
@@ -88,7 +92,8 @@
      "Pollution",
      "Laziness"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "The play teaches people how to stay healthy, so its role is education."
    },
    {
     "question": "A series of drawings that plans a story is a...",
@@ -98,7 +103,8 @@
      "Chart only",
      "Ticket"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "A storyboard shows a story picture by picture before it is filmed or drawn."
    },
    {
     "question": "The ability to change direction quickly is...",
@@ -108,7 +114,8 @@
      "Melody",
      "Rhythm"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Agility means moving and changing direction quickly and easily."
    },
    {
     "question": "Traditional dances help to...",
@@ -118,7 +125,8 @@
      "Destroy culture",
      "Preserve culture"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Dances pass a community's customs from the old to the young."
    }
   ]
  },
@@ -149,7 +157,8 @@
      "Who are you?",
      "May I know who is calling, please?"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "\"May I know\" and \"please\" make the question polite."
    },
    {
     "question": "When the person asked for is not in, you can say...",
@@ -159,7 +168,8 @@
      "Stop calling!",
      "I don't know them"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Offering to take a message helps the caller even when the person is away."
    },
    {
     "question": "Instead of 'Wait', say...",
@@ -169,7 +179,8 @@
      "Go away",
      "Be quiet"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "\"Please hold on a moment\" is a request, while \"Wait\" sounds like an order."
    },
    {
     "question": "Which is good telephone manners?",
@@ -179,7 +190,8 @@
      "Calling at midnight",
      "Eating while talking"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "The other person cannot see you, so clear speech helps them to understand."
    }
   ]
  },
@@ -210,7 +222,8 @@
      "Fe",
      "I"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Fe comes from \"ferrum\", the Latin name for iron."
    },
    {
     "question": "A substance made of two or more different elements chemically joined is a...",
@@ -220,7 +233,8 @@
      "Symbol",
      "Element"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "In a compound, different elements are chemically joined together."
    },
    {
     "question": "iron + oxygen →",
@@ -230,7 +244,8 @@
      "Salt",
      "Water"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Iron joins with oxygen to make iron oxide, which we call rust."
    },
    {
     "question": "Which metal is used for electric wires?",
@@ -240,7 +255,8 @@
      "Sodium",
      "Iron"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Copper lets electricity flow through it easily and bends into wires."
    }
   ]
  },
@@ -271,7 +287,8 @@
      "Mhoji",
      "Msikilizaji"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Mhoji huuliza maswali, na mhojiwa huyajibu."
    },
    {
     "question": "Kabla ya kujibu, unapaswa...",
@@ -281,7 +298,8 @@
      "Kukatiza swali",
      "Kusikiliza swali lote"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "Ukisikiliza swali lote, utajibu kile kilichoulizwa."
    },
    {
     "question": "Usipoelewa swali, unasema...",
@@ -291,7 +309,8 @@
      "Samahani, unaweza kurudia swali?",
      "Sijui!"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Ni adabu kuomba swali lirudiwe badala ya kukisia."
    },
    {
     "question": "Mhojiwa mzuri...",
@@ -301,7 +320,8 @@
      "Ni mkweli",
      "Hupiga kelele"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Ukweli humfanya mhojiwa aaminike."
    }
   ]
  },
@@ -332,7 +352,8 @@
      "+8",
      "−2"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Start at −3 on the number line and move 5 steps right. You reach +2."
    },
    {
     "question": "Which integer is bigger?",
@@ -342,7 +363,8 @@
      "−5",
      "−2"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "On the number line, the number further to the right is bigger, even when both are negative."
    },
    {
     "question": "What is 2 − 6?",
@@ -352,7 +374,8 @@
      "−4",
      "4"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Start at 2 and move 6 steps left. You reach −4."
    },
    {
     "question": "A loss of 150 shillings is written as...",
@@ -362,7 +385,8 @@
      "0",
      "−150"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "A loss takes money away, so we show it with a negative sign."
    }
   ]
  },
@@ -393,7 +417,8 @@
      "Paraffin",
      "Water"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "A lid or damp cloth cuts off the oxygen. Water makes burning oil splash and spread."
    },
    {
     "question": "The fire triangle is heat, fuel and...",
@@ -403,7 +428,8 @@
      "Water",
      "Oxygen"
     ],
-    "answer": 3
+    "answer": 3,
+    "why": "A fire needs heat, fuel and oxygen. Take one away and it goes out."
    },
    {
     "question": "If your clothes catch fire, you should...",
@@ -413,7 +439,8 @@
      "Run fast",
      "Pour paraffin"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Rolling on the ground smothers the flames, while running gives them more air."
    },
    {
     "question": "A message asking for your M-Pesa PIN is likely...",
@@ -423,7 +450,8 @@
      "Phishing",
      "From a friend"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "Safaricom and banks never ask for your PIN. Phishing messages trick you into giving it."
    }
   ]
  },
@@ -454,7 +482,8 @@
      "Maps",
      "Theories"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "Fossils are remains or traces of living things from long ago, kept in rock."
    },
    {
     "question": "Which early human was known as the 'handy man'?",
@@ -464,7 +493,8 @@
      "Australopithecus",
      "Homo erectus"
     ],
-    "answer": 1
+    "answer": 1,
+    "why": "\"Habilis\" is Latin for handy or skilful. Homo habilis is linked with early stone tools."
    },
    {
     "question": "Koobi Fora is found in...",
@@ -474,7 +504,8 @@
      "Tanzania",
      "Ethiopia"
     ],
-    "answer": 0
+    "answer": 0,
+    "why": "Koobi Fora is near Lake Turkana, in the north of Kenya."
    },
    {
     "question": "Modern humans are called...",
@@ -484,7 +515,8 @@
      "Homo sapiens",
      "Australopithecus"
     ],
-    "answer": 2
+    "answer": 2,
+    "why": "All people living today belong to one species, Homo sapiens."
    }
   ]
  }

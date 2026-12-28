@@ -4,6 +4,7 @@
   import * as L from '../../lib/learner.js'
   import { api, errorText, isOffline } from '../../lib/tauri.js'
   import { app, syncNow, toast } from '../../lib/app.svelte.js'
+  import { t } from '../../lib/i18n.js'
   import TopBar from '../../components/TopBar.svelte'
   import Loading from '../../components/Loading.svelte'
   import Empty from '../../components/Empty.svelte'
@@ -48,7 +49,7 @@
   onMount(load)
 
   async function askFor(ss) {
-    if (!app.online) return toast('Connect to the internet to get this lesson.', 'error')
+    if (!app.online) return toast(t('Connect to the internet to get this lesson.'), 'error')
     asking = ss.name
     try {
       const r = await api('sync.request_lesson', { sub_strand: ss.name })
@@ -56,7 +57,7 @@
       await load()
       if (r?.lesson) go('/lesson/' + enc(r.lesson))
     } catch (e) {
-      toast(isOffline(e) ? 'Connect to the internet to get this lesson.' : errorText(e), 'error')
+      toast(isOffline(e) ? t('Connect to the internet to get this lesson.') : errorText(e), 'error')
     } finally {
       asking = null
     }
@@ -70,21 +71,21 @@
     <div class="grow">
       <b>{l.title}</b>
       <div class="small muted">
-        {l.estimated_minutes ? `${l.estimated_minutes} min` : ''}
-        {#if l.quiz && scores[l.quiz] != null} · Quiz {Math.round(scores[l.quiz])}%{/if}
-        {#if l.is_free && l.locked === 0}<span class="pill brand" style="margin-left: 6px">Free</span>{/if}
+        {l.estimated_minutes ? `${l.estimated_minutes} ${t('min')}` : ''}
+        {#if l.quiz && scores[l.quiz] != null} · {t('Quiz')} {Math.round(scores[l.quiz])}%{/if}
+        {#if l.is_free && l.locked === 0}<span class="pill brand" style="margin-left: 6px">{t('Free')}</span>{/if}
       </div>
     </div>
   </a>
 {/snippet}
 
-<TopBar title={area?.title || 'Learning area'} backTo="/" />
+<TopBar title={area?.title || t('Learning area')} backTo="/" />
 <div class="page">
   {#if loading}
     <Loading />
   {:else if !groups.length}
-    <Empty icon="📚" title="No topics yet">
-      <p>The curriculum for {area?.title} isn't on this device yet. Sync, then check again.</p>
+    <Empty icon="📚" title={t('No topics yet')}>
+      <p>{t("These topics aren't on this device yet. Sync, then check again.")}</p>
     </Empty>
   {:else}
     {#if area?.description}<p class="muted">{area.description}</p>{/if}
@@ -102,9 +103,9 @@
               {#if !ss.lessons.length}
                 <div class="card flat row" style="margin-bottom: 8px">
                   <span style="font-size: 1.3rem">✨</span>
-                  <div class="grow small muted">No lesson yet for this topic.</div>
+                  <div class="grow small muted">{t('No lesson yet for this topic.')}</div>
                   <button class="btn sm" disabled={!!asking} onclick={() => askFor(ss)}>
-                    {asking === ss.name ? 'Writing… (about a minute)' : 'Get this lesson'}
+                    {t(asking === ss.name ? 'Writing… (about a minute)' : 'Get this lesson')}
                   </button>
                 </div>
               {/if}

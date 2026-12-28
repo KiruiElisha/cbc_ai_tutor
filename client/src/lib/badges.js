@@ -13,12 +13,29 @@ export const BADGES = [
   ['first-quiz', '✏️', 'Quiz taker', 'Take your first quiz', (s) => s.quizzes >= 1],
   ['perfect', '💯', 'Perfect score', 'Get every question right in a quiz', (s) => s.perfect >= 1],
   ['five-perfect', '🏆', 'Champion', 'Get 5 perfect quizzes', (s) => s.perfect >= 5],
+  ['comeback', '💪', 'Comeback', 'Pass a quiz you did not pass before', (s) => s.comebacks >= 1],
   ['streak-3', '🔥', 'On fire', 'Learn 3 days in a row', (s) => s.streak >= 3],
   ['streak-7', '🌟', 'Week star', 'Learn 7 days in a row', (s) => s.streak >= 7],
   ['streak-30', '🦁', 'Simba', 'Learn 30 days in a row', (s) => s.streak >= 30],
   ['explorer', '🧭', 'Explorer', 'Finish lessons in 3 learning areas', (s) => s.areas >= 3],
   ['area-done', '🎓', 'Area master', 'Finish every lesson in a learning area', (s) => s.areasDone >= 1],
 ]
+
+const PASS = 60
+
+/** Quizzes passed after a try that did not pass. */
+export function comebacks(attempts) {
+  const low = {}
+  const high = {}
+  for (const a of attempts) {
+    const s = Number(a.score)
+    if (!a.quiz || a.score == null || isNaN(s)) continue
+    const at = String(a.time_completed || a.created || a.creation || '')
+    if (s < PASS) low[a.quiz] = low[a.quiz] && low[a.quiz] < at ? low[a.quiz] : at
+    else if (!high[a.quiz] || high[a.quiz] < at) high[a.quiz] = at
+  }
+  return Object.keys(low).filter((q) => high[q] && high[q] > low[q]).length
+}
 
 export async function stats() {
   const [done, attempts, act, areas] = await Promise.all([
@@ -40,6 +57,7 @@ export async function stats() {
     lessons: finished.size,
     quizzes: attempts.length,
     perfect: attempts.filter((a) => Number(a.score) >= 100).length,
+    comebacks: comebacks(attempts),
     streak: act.streak,
     areas: touched,
     areasDone: complete,

@@ -10,6 +10,8 @@ sub-strands that have no lesson yet, a few a day (CBC Settings → Lessons writt
 
 from __future__ import annotations
 
+import json
+
 import frappe
 from frappe import _
 from frappe.utils import cint, cstr, md_to_html, strip_html
@@ -32,11 +34,12 @@ Rules:
 - Explain, give worked examples, then let the learner try. Accurate facts only; leave out anything you are unsure of.
 - About {words} words in "body". Use Markdown headings, short paragraphs and lists. No images or links.
 - 5 quiz questions that check understanding of this lesson, each with exactly 4 options and one correct.
+- "why" tells the learner in one or two short sentences why the answer is right, without naming option letters.
 
 Reply with JSON only, in exactly this shape:
 {{"title": "...", "summary": "one or two sentences", "body": "markdown", "key_vocabulary": ["word", "..."],
 "activities": "markdown: something to do at home or in class", "reflection": "one question to think about",
-"minutes": 20, "quiz": [{{"question": "...", "options": ["...", "...", "...", "..."], "answer": 0}}]}}
+"minutes": 20, "quiz": [{{"question": "...", "options": ["...", "...", "...", "..."], "answer": 0, "why": "..."}}]}}
 "answer" is the index (0-3) of the correct option. Inside strings, write any double quote as \\"."""
 
 
@@ -102,6 +105,7 @@ def _quiz(title: str, rows: list) -> str | None:
 				"options": [
 					{"option": o[:500], "is_correct": int(i == answer)} for i, o in enumerate(options)
 				],
+				"custom_explanation": cstr(row.get("why")).strip()[:500] or None,
 			}
 		).insert(ignore_permissions=True)
 		links.append({"question_link": question.name, "question": question.question})
@@ -126,6 +130,133 @@ def _quiz(title: str, rows: list) -> str | None:
 		.insert(ignore_permissions=True)
 		.name
 	)
+
+
+REASONS_PROMPT = """These are quiz questions for Kenyan learners in {grade}, from the lesson "{title}". The right answer
+of each is marked.
+
+{questions}
+
+For each question, in the same order, write:
+- "why": one or two short sentences telling the learner why the marked answer is right. Simple words for
+  {grade}. Do not name option letters. If the marked answer is wrong, make "why" an empty string.
+- "again": one new question that tests the same idea with different numbers, words or things, with exactly
+  4 options, the index (0-3) of the one correct option in "answer", and its own "why".
+Write in the language of the question. Accurate facts only.
+
+Reply with JSON only, in exactly this shape:
+{{"questions": [{{"why": "...", "again": {{"question": "...", "options": ["...", "...", "...", "..."], "answer": 0, "why": "..."}}}}]}}
+Inside strings, write any double quote as \\"."""
+
+
+def _similar(row) -> str:
+	"""The similar question as stored on a Question, or "" when it is not usable."""
+	row = row if isinstance(row, dict) else {}
+	options = [cstr(o).strip()[:300] for o in (row.get("options") or []) if cstr(o).strip()]
+	question = cstr(row.get("question")).strip()[:600]
+	answer = cint(row.get("answer"))
+	if not question or len(set(options)) != 4 or len(options) != 4 or not 0 <= answer < 4:
+		return ""
+	return json.dumps(
+		{
+			"question": question,
+			"options": options,
+			"answer": answer,
+			"why": cstr(row.get("why")).strip()[:500],
+		},
+		ensure_ascii=False,
+	)
+
+
+def write_reasons(quiz: str, grade: str, title: str) -> int:
+	"""Asks once for the reasons and similar questions a quiz is missing. An empty value (not NULL)
+	means it was asked for and there was nothing usable, so it is not asked for every night."""
+	names = frappe.get_all(
+		"Quiz Question",
+		filters={"parent": quiz, "parenttype": "Quiz"},
+		pluck="question_link",
+		order_by="idx asc",
+	)
+	rows = {
+		q.name: q
+		for q in frappe.get_all(
+			"Question",
+			filters={"name": ["in", names or [""]]},
+			fields=["name", "question", "custom_explanation", "custom_similar"],
+		)
+	}
+	todo = [
+		rows[n]
+		for n in dict.fromkeys(names)
+		if n in rows and (rows[n].custom_explanation is None or rows[n].custom_similar is None)
+	]
+	if not todo:
+		return 0
+	options = {}
+	for o in frappe.get_all(
+		"Options",
+		filters={"parent": ["in", [q.name for q in todo]], "parenttype": "Question"},
+		fields=["parent", "option", "is_correct"],
+		order_by="parent asc, idx asc",
+		limit_page_length=0,
+	):
+		options.setdefault(o.parent, []).append(f"  - {o.option}{' (right)' if cint(o.is_correct) else ''}")
+	listed = "\n".join(
+		f"{i}. {strip_html(cstr(q.question)).strip()}\n" + "\n".join(options.get(q.name, []))
+		for i, q in enumerate(todo, 1)
+	)
+	data = _ask_for_lesson(REASONS_PROMPT.format(grade=grade, title=title, questions=listed))
+	written = data.get("questions") or []
+	if len(written) != len(todo):
+		raise providers.AIBadReply(
+			_("The tutor explained {0} of {1} questions.").format(len(written), len(todo))
+		)
+	for q, row in zip(todo, written, strict=True):
+		row = row if isinstance(row, dict) else {}
+		values = {}
+		if q.custom_explanation is None:
+			values["custom_explanation"] = cstr(row.get("why")).strip()[:500]
+			if not values["custom_explanation"]:
+				frappe.log_error(
+					title="CBC quiz: check the marked answer",
+					message=f"Mwalimu could not explain the marked answer of Question {q.name}: {q.question}",
+				)
+		if q.custom_similar is None:
+			values["custom_similar"] = _similar(row.get("again"))
+		frappe.db.set_value("Question", q.name, values)
+	return len(todo)
+
+
+def explain_quizzes(limit: int | None = None) -> dict:
+	"""Scheduled: reasons and similar questions for published lessons' quizzes that lack them, up to
+	"Answers written ahead each day" quizzes a night, each in its own transaction."""
+	limit = cint(common.setting("ai_prewrite_per_day", 40)) if limit is None else cint(limit)
+	if limit <= 0 or not cint(common.setting("ai_enabled", 1)):
+		return {"written": 0}
+	quizzes = frappe.db.sql(
+		"""select l.quiz, min(l.program) as grade, min(l.title) as title
+		from `tabLesson` l
+		join `tabQuiz Question` qq on qq.parent = l.quiz and qq.parenttype = 'Quiz'
+		join `tabQuestion` q on q.name = qq.question_link
+		where l.published = 1 and (q.custom_explanation is null or q.custom_similar is null)
+		group by l.quiz order by max(l.is_free) desc, l.quiz
+		limit %(limit)s""",
+		{"limit": limit},
+		as_dict=True,
+	)
+	written, failed = 0, 0
+	for row in quizzes:
+		try:
+			write_reasons(row.quiz, row.grade, row.title)
+			frappe.db.commit()
+			written, failed = written + 1, 0
+		except Exception:
+			frappe.db.rollback()
+			frappe.log_error(title=f"CBC reasons for the quiz {row.quiz}"[:140])
+			failed += 1
+			if failed >= FAILURES_IN_A_ROW:
+				break
+	return {"written": written}
 
 
 def _ask_for_lesson(prompt: str) -> dict:
@@ -244,6 +375,13 @@ def daily() -> None:
 		queue="long",
 		timeout=60 * 60 * 3,
 		job_id="cbc-prewrite-answers",
+		deduplicate=True,
+	)
+	frappe.enqueue(
+		"cbc_ai_tutor.ai.content.explain_quizzes",
+		queue="long",
+		timeout=60 * 60 * 3,
+		job_id="cbc-explain-quizzes",
 		deduplicate=True,
 	)
 	per_day = cint(common.setting("ai_lessons_per_day", 0))

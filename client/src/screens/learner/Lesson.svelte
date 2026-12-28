@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte'
   import { openUrl } from '@tauri-apps/plugin-opener'
-  import { app, queue, toast } from '../../lib/app.svelte.js'
+  import { app, celebrations, queue, toast } from '../../lib/app.svelte.js'
   import { go, enc } from '../../lib/router.svelte.js'
   import { safeHtml } from '../../lib/format.js'
   import * as L from '../../lib/learner.js'
@@ -10,8 +10,12 @@
   import Empty from '../../components/Empty.svelte'
   import AskMwalimu from '../../components/AskMwalimu.svelte'
   import { canSpeak, readAlong, stopSpeaking } from '../../lib/voice.js'
+  import { fresh } from '../../lib/badges.js'
   import { subject } from '../../lib/subjects.js'
   import { t } from '../../lib/i18n.js'
+  import { gameFor } from '../../lib/play.js'
+  import { myGrade } from '../../lib/young.js'
+  import Game from '../../components/play/Game.svelte'
 
   let { params } = $props()
   let lesson = $state(null)
@@ -102,11 +106,14 @@
     }
     close()
     if (!out.length) out.push({ kind: 'read', html: '' })
-    if (l.key_vocabulary) out.push({ kind: 'words', title: '📌 Key words', text: l.key_vocabulary })
-    if (l.activities) out.push({ kind: 'try', title: '✋ Try this', html: html(l.activities) })
-    if (l.reflection) out.push({ kind: 'think', title: '💭 Think about it', text: l.reflection })
+    // The thing to touch for this topic, straight after the first part of the lesson.
+    if (game) out.splice(1, 0, { kind: 'play', html: '' })
+    if (l.key_vocabulary) out.push({ kind: 'words', title: '📌 ' + t('Key words'), text: l.key_vocabulary })
+    if (l.activities) out.push({ kind: 'try', title: '✋ ' + t('Try this'), html: html(l.activities) })
+    if (l.reflection) out.push({ kind: 'think', title: '💭 ' + t('Think about it'), text: l.reflection })
     return out
   }
+  const game = $derived(lesson && gameFor({ ...where, title: lesson.title, grade: myGrade() }))
   let screens = $derived(screensOf(lesson))
   let last = $derived(step >= screens.length - 1)
 
@@ -144,8 +151,10 @@
   async function finish() {
     await report(true)
     progress = { ...(progress || {}), status: 'Completed', progress: 100 }
-    toast('Lesson done! 🎉', 'ok')
+    toast(t('Lesson done! 🎉'), 'ok')
+    // With a quiz to come, a new badge waits until after it.
     if (lesson.quiz) go(`/quiz/${enc(lesson.quiz)}?lesson=${enc(lesson.name)}`)
+    else celebrations.push(...(await fresh(app.session?.profile?.learner?.student)))
   }
 </script>
 
@@ -154,20 +163,20 @@
   {#if loading}
     <Loading />
   {:else if !lesson}
-    <Empty icon="🔍" title="Lesson not found"><p>It may have been removed. Sync to refresh your lessons.</p></Empty>
+    <Empty icon="🔍" title={t('Lesson not found')}><p>{t('It may have been removed. Sync to refresh your lessons.')}</p></Empty>
   {:else}
     {@const look = subject(where.area)}
     <header class="lesson-head" style={look.style}>
       <div class="crumb"><span class="chip">{look.icon}</span>{where.area}{#if where.topic}{' · '}{where.topic}{/if}</div>
       <h1>{lesson.title}</h1>
       <div class="row wrap small">
-        {#if lesson.estimated_minutes}<span class="pill">⏱ {lesson.estimated_minutes} min</span>{/if}
-        {#if progress?.status === 'Completed'}<span class="pill ok">✓ Done</span>{:else if progress}<span class="pill brand">{progress.progress || 0}% read</span>{/if}
+        {#if lesson.estimated_minutes}<span class="pill">⏱ {lesson.estimated_minutes} {t('min')}</span>{/if}
+        {#if progress?.status === 'Completed'}<span class="pill ok">✓ {t('Done')}</span>{:else if progress}<span class="pill brand">{progress.progress || 0}% {t('read')}</span>{/if}
       </div>
     </header>
 
     {#if outcome}
-      <div class="banner info small"><div><b>You will learn to:</b> {@html safeHtml(outcome.description)}</div></div>
+      <div class="banner info small"><div><b>{t('You will learn to:')}</b> {@html safeHtml(outcome.description)}</div></div>
     {/if}
 
     {#if lesson.summary}<p style="font-size: 1.05rem">{lesson.summary}</p>{/if}
@@ -175,36 +184,38 @@
     {#if lesson.locked}
       <div class="card center">
         <div style="font-size: 2.4rem">🔒</div>
-        <h3>This lesson is part of the family plan</h3>
-        <p class="muted">Ask your parent to renew in their CBC Tutor app. Lessons marked Free still work.</p>
+        <h3>{t('This lesson is part of the family plan')}</h3>
+        <p class="muted">{t('Ask your parent to renew in their CBC Tutor app. Lessons marked Free still work.')}</p>
       </div>
     {:else}
       {#if lesson.image}<img src={L.fileUrl(lesson.image, app.server)} alt="" style="border-radius: 12px; margin-bottom: 12px" />{/if}
       {#if embed && app.online}
         <div class="prose" style="margin-bottom: 14px"><iframe src={embed} title="Lesson video" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
       {:else if lesson.video_url}
-        <button class="btn ghost sm" style="margin-bottom: 14px" onclick={() => openUrl(lesson.video_url)}>▶ Watch the video {app.online ? '' : '(needs internet)'}</button>
+        <button class="btn ghost sm" style="margin-bottom: 14px" onclick={() => openUrl(lesson.video_url)}>▶ {t(app.online ? 'Watch the video' : 'Watch the video (needs internet)')}</button>
       {/if}
 
       {#if whole}
         <article class="card prose">{@html html(lesson.body)}</article>
+        {#if game}<Game {game} />{/if}
         {#if lesson.key_vocabulary}
-          <div class="card"><h3>📌 Key words</h3><p style="white-space: pre-line">{lesson.key_vocabulary}</p></div>
+          <div class="card"><h3>📌 {t('Key words')}</h3><p style="white-space: pre-line">{lesson.key_vocabulary}</p></div>
         {/if}
         {#if lesson.activities}
-          <div class="card prose"><h3>✋ Try this</h3>{@html html(lesson.activities)}</div>
+          <div class="card prose"><h3>✋ {t('Try this')}</h3>{@html html(lesson.activities)}</div>
         {/if}
         {#if lesson.reflection}
-          <div class="card"><h3>💭 Think about it</h3><p style="white-space: pre-line">{lesson.reflection}</p></div>
+          <div class="card"><h3>💭 {t('Think about it')}</h3><p style="white-space: pre-line">{lesson.reflection}</p></div>
         {/if}
       {:else}
         {@const sc = screens[step]}
         <div class="steps-bar" aria-label="Part {step + 1} of {screens.length}">
           {#each screens as _, i}<button class:done={i < step} class:now={i === step} onclick={() => goTo(i)} aria-label="Part {i + 1}"></button>{/each}
         </div>
-        {#if canSpeak}
+        {#if canSpeak && sc.kind !== 'play'}
           <button class="btn sm ghost read-btn" class:on={reading} onclick={readToMe}>{reading ? '⏹ ' + t('Stop reading') : '🔊 ' + t('Read to me')}</button>
         {/if}
+        {#if sc.kind === 'play'}<Game {game} />{:else}
         {#key step}
           <article class="card prose screen screen-{sc.kind}">
             {#if reading}
@@ -215,6 +226,7 @@
             {/if}
           </article>
         {/key}
+        {/if}
         <div class="row" style="margin-top: 14px">
           {#if step > 0}<button class="btn ghost" onclick={() => goTo(step - 1)}>← {t('Back')}</button>{/if}
           {#if !last}<button class="btn grow" onclick={() => goTo(step + 1)}>{t('Next')} ({step + 2} / {screens.length})</button>{/if}
@@ -235,7 +247,7 @@
   {/if}
 </div>
 
-{#if lesson && !lesson.locked}<AskMwalimu href={`#/tutor?lesson=${enc(lesson.name)}`} />{/if}
+{#if lesson && !lesson.locked && (whole || screens[step]?.kind !== 'play')}<AskMwalimu href={`#/tutor?lesson=${enc(lesson.name)}`} />{/if}
 
 <style>
   .lesson-head {

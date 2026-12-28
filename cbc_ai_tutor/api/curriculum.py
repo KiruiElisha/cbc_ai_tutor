@@ -7,6 +7,7 @@ grade and learning area and, usually, a sub-strand and outcome.
 
 from __future__ import annotations
 
+import json
 import re
 
 import frappe
@@ -288,6 +289,13 @@ def lessons(grade: str, entitled: bool, since=None, free: set[str] | None = None
 	return [lesson_row(r, entitled, free) for r in rows]
 
 
+def _json(text):
+	try:
+		return json.loads(text) if text else None
+	except ValueError:
+		return None  # a similar question edited by hand and left broken: the app goes without
+
+
 def quizzes(quiz_names: list[str], since=None) -> tuple[list[dict], list[dict]]:
 	"""Quizzes and their questions, answers included so they mark offline."""
 	if not quiz_names:
@@ -316,7 +324,14 @@ def quizzes(quiz_names: list[str], since=None) -> tuple[list[dict], list[dict]]:
 	questions = frappe.get_all(
 		"Question",
 		filters=q_filters,
-		fields=["name", "question", "question_type", "modified"],
+		fields=[
+			"name",
+			"question",
+			"question_type",
+			"custom_explanation",
+			"custom_similar",
+			"modified",
+		],
 		limit_page_length=0,
 	)
 	options: dict[str, list[dict]] = {}
@@ -359,6 +374,8 @@ def quizzes(quiz_names: list[str], since=None) -> tuple[list[dict], list[dict]]:
 			"question": q.question,
 			"question_type": q.question_type or "Single Correct Answer",
 			"options": options.get(q.name, []),
+			"why": q.custom_explanation or None,
+			"similar": _json(q.custom_similar),
 			"modified": str(q.modified),
 		}
 		for q in questions

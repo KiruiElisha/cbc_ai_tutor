@@ -17,6 +17,9 @@ export const app = $state({
 
 export const toasts = $state([])
 
+/** Badges waiting to be celebrated (components/Celebration.svelte), one at a time. */
+export const celebrations = $state([])
+
 export function toast(message, tone = 'info') {
   const id = Math.random().toString(36).slice(2)
   toasts.push({ id, message, tone })
