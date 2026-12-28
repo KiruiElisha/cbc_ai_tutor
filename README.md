@@ -40,6 +40,8 @@ Set the plan prices under **Subscription Plan** before going live; the seeded pr
     process on first use, and answers are a few seconds slower than a direct chat API.
   - **Backup provider** (optional): answers whenever the main one is down, rejects its key or is out of quota.
     Safety refusals are not retried elsewhere.
+  - **Mwalimu's natural voice** (optional): a Gemini API key, and answers are read aloud in a warm, human-sounding
+    voice in English and Kiswahili. Without it, or offline, the app uses the phone's own voice.
   - **More AI providers and routing** (optional): list as many providers as you like, each for everything, chat
     only, or lessons and questions only, with an optional daily limit. **Routing** decides how they share the work:
     - *Smart* (default): the provider that has been answering fastest goes first. If it has not answered after

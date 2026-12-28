@@ -1,5 +1,6 @@
 import './polyfill.js'
 import { mount } from 'svelte'
+import '@fontsource/andika/latin-700.css' // headings: a typeface drawn for new readers
 import './app.css'
 import { apply } from './lib/prefs.js'
 import App from './App.svelte'

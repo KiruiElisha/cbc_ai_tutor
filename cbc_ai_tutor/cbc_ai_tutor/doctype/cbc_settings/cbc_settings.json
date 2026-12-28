@@ -44,6 +44,12 @@
   "ai_routing",
   "ai_hedge_seconds",
   "ai_providers",
+  "voice_section",
+  "voice_enabled",
+  "voice_api_key",
+  "column_break_voice",
+  "voice_model",
+  "voice_name",
   "google_section",
   "google_enabled",
   "google_client_id",
@@ -237,6 +243,44 @@
    "fieldtype": "Small Text",
    "label": "Extra Tutor Instructions",
    "description": "Added to the tutor's instructions for every learner."
+  },
+  {
+   "fieldname": "voice_section",
+   "fieldtype": "Section Break",
+   "label": "Mwalimu's natural voice",
+   "description": "Answers read aloud in a warm, human-sounding voice from Google Gemini, in English and Kiswahili. Without it the app uses the phone's own voice. The words of each answer are sent to Google, and Google bills for the speech."
+  },
+  {
+   "default": "0",
+   "fieldname": "voice_enabled",
+   "fieldtype": "Check",
+   "label": "Use the natural voice"
+  },
+  {
+   "fieldname": "voice_api_key",
+   "fieldtype": "Password",
+   "label": "Gemini API Key",
+   "depends_on": "voice_enabled",
+   "description": "From aistudio.google.com. Save, then press Hear Mwalimu."
+  },
+  {
+   "fieldname": "column_break_voice",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "gemini-3.8-flash-tts",
+   "fieldname": "voice_model",
+   "fieldtype": "Data",
+   "label": "Voice Model",
+   "depends_on": "voice_enabled"
+  },
+  {
+   "default": "Sulafat",
+   "fieldname": "voice_name",
+   "fieldtype": "Data",
+   "label": "Voice Name",
+   "depends_on": "voice_enabled",
+   "description": "One of Gemini's voices, such as Sulafat, Achird or Kore."
   },
   {
    "fieldname": "google_section",
@@ -474,7 +518,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-18 10:00:00.000000",
+ "modified": "2026-12-28 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "CBC AI Tutor",
  "name": "CBC Settings",

@@ -111,7 +111,7 @@ const api = {
   'tutor.conversations': [{ conversation: 'c1', topic: 'Fractions', messages: 4, last: '2026-10-29 18:02:00' }],
   // Written over about three seconds, so the app shows it as it streams in.
   'tutor.ask': async (a) => {
-    const answer = `Good question! Let us think about **${a.message.slice(0, 40)}** together.\n\n1. What do you already know?\n2. Try one small example, like sharing a chapati into 4 equal pieces.\n\n**Answer:** each piece is 1/4.\n\nWhat do you get if you eat 3 pieces?`
+    const answer = `Good question! Let us think about **${a.message.slice(0, 40)}** together.\n\n---\n\n**1.** Think of one **chapati** on the table. That is **1 whole** chapati.\n\n**2.** Mama cuts it into **4 equal pieces**. Each piece is the same size.\n\n**3.** One piece is called **one quarter**. We write it as **1/4**.\n\n**Answer:** each piece is 1/4.\n\nWhat do you get if you eat 3 pieces?`
     streaming = { answer, started: Date.now() }
     await new Promise((r) => setTimeout(r, 3200))
     streaming = null

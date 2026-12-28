@@ -17,10 +17,14 @@ export function markdown(text) {
 
 /**
  * Mwalimu's reply as HTML laid out for learning: the line that starts with **Answer:** (or
- * **Jibu:**) becomes an answer box. Numbered steps are styled as cards in app.css.
+ * **Jibu:**) becomes an answer box. Numbered steps are styled as cards in app.css, and so are steps
+ * the model wrote as paragraphs with a bold number ("**1.** Think of…").
  */
 export function tutorHtml(text) {
-  return markdown(text).replace(/<p>(<strong>(?:Answer|Jibu|Final answer)\s*:?\s*<\/strong>)/gi, '<p class="answer-box">$1')
+  return markdown(text)
+    .replace(/<p><strong>(\d{1,2})[.)]\s*(?:<\/strong>|(?=[^<\s]))/g, (all, n) =>
+      `<p class="step"><span class="step-n">${n}</span>${all.endsWith('</strong>') ? '' : '<strong>'}`)
+    .replace(/<p>(<strong>(?:Answer|Jibu|Final answer)\s*:?\s*<\/strong>)/gi, '<p class="answer-box">$1')
 }
 
 export function plain(html) {

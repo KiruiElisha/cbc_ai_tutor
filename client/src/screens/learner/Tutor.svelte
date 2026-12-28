@@ -8,6 +8,9 @@
   import { solve } from '../../lib/maths.js'
   import { canListen, canSpeak, listen, speak, stopSpeaking, looksSwahili } from '../../lib/voice.js'
   import { shrinkPhoto } from '../../lib/photo.js'
+  import Icon from '../../components/Icon.svelte'
+  import Modal from '../../components/Modal.svelte'
+  import VoiceSettings from '../../components/VoiceSettings.svelte'
   import TopBar from '../../components/TopBar.svelte'
   import Mwalimu from '../../components/Mwalimu.svelte'
   import Loading from '../../components/Loading.svelte'
@@ -34,6 +37,7 @@
   let speaking = $state(null)
   let readAloud = $state(load('cbc:tutor:read_aloud') === '1')
   let lang = $state(load('cbc:tutor:voice_lang') || 'en-KE')
+  let voiceOpen = $state(false)
   let feed
   let box
   let timer
@@ -127,9 +131,10 @@
     stopSpeaking()
   })
 
-  async function scroll() {
+  /** To the newest message: its end while waiting, its start once there is an answer to read. */
+  async function scroll(block = 'end') {
     await tick()
-    feed?.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    feed?.lastElementChild?.scrollIntoView({ behavior: 'smooth', block })
   }
 
   function grow() {
@@ -172,7 +177,7 @@
     const sum = sentPhoto ? null : solve(message)
     if (sum) {
       messages.push({ me: false, text: sum.markdown, local: true })
-      scroll()
+      scroll('start')
       return
     }
     if (!app.online) {
@@ -190,6 +195,7 @@
     const stream = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random())).slice(0, 36)
     draft = ''
     let polling = true
+    let answered = false
     const poll = async () => {
       while (polling) {
         await new Promise((r) => setTimeout(r, 500))
@@ -197,8 +203,10 @@
         try {
           const part = await get('tutor.partial', { stream })
           if (polling && part?.text && part.text.length > draft.length) {
+            // Settle on the start of the answer, then leave the page still for reading.
+            const starting = !draft
             draft = part.text
-            scroll()
+            if (starting) scroll('start')
           }
         } catch {
           /* the full answer still comes back from ask */
@@ -220,7 +228,10 @@
       conversation = res.conversation
       quota = res.quota
       const reply = { me: false, text: res.answer, interaction: res.interaction }
+      const shown = !!draft
       messages.push(reply)
+      answered = true
+      if (!shown) scroll('start')
       if (readAloud) say(messages[messages.length - 1])
     } catch (e) {
       error = e
@@ -232,7 +243,7 @@
       draft = ''
       busy = false
       clearInterval(timer)
-      scroll()
+      if (!answered) scroll()
     }
   }
 
@@ -243,7 +254,10 @@
       return
     }
     speaking = m
-    await speak(m.text, { lang: looksSwahili(m.text) ? 'sw-KE' : lang })
+    await speak(m.text, {
+      lang: looksSwahili(m.text) ? 'sw-KE' : 'en-KE',
+      natural: m.interaction && app.online ? (part) => api('tutor.speech', { interaction: m.interaction, part }) : null,
+    })
     if (speaking === m) speaking = null
   }
 
@@ -281,11 +295,10 @@
     readAloud = !readAloud
     keep('cbc:tutor:read_aloud', readAloud ? '1' : '0')
     if (!readAloud) stopSpeaking()
-    toast(readAloud ? 'Mwalimu will read answers aloud.' : 'Reading aloud is off.', 'info')
   }
 
-  function toggleLang() {
-    lang = lang === 'en-KE' ? 'sw-KE' : 'en-KE'
+  function pickLang(tag) {
+    lang = tag
     keep('cbc:tutor:voice_lang', lang)
   }
 
@@ -322,12 +335,12 @@
   const quotaPercent = $derived(quota?.limit ? Math.max(0, Math.min(100, ((quota.remaining ?? 0) / quota.limit) * 100)) : 100)
 </script>
 
-<TopBar title={lesson ? `Mwalimu · ${lesson.title}` : 'Mwalimu, your AI tutor'} backTo={lesson ? '/lesson/' + enc(lesson.name) : null}>
+<TopBar title={lesson ? lesson.title : 'Mwalimu'} backTo={lesson ? '/lesson/' + enc(lesson.name) : null}>
   {#if canSpeak}
-    <button class="icon-btn" class:lit={readAloud} aria-pressed={readAloud} title={readAloud ? 'Reading answers aloud' : 'Read answers aloud'} aria-label="Read answers aloud" onclick={toggleRead}>{readAloud ? '🔊' : '🔈'}</button>
+    <button class="icon-btn" class:lit={readAloud} title={t("Mwalimu's voice")} aria-label={t("Mwalimu's voice")} onclick={() => (voiceOpen = true)}><Icon name={readAloud ? 'sound' : 'mute'} /></button>
   {/if}
   {#if conversation || messages.length}
-    <button class="btn sm ghost" onclick={newChat}>{t('New chat')}</button>
+    <button class="btn sm ghost" onclick={newChat}><Icon name="plus" size={18} />{t('New chat')}</button>
   {/if}
 </TopBar>
 
@@ -338,7 +351,7 @@
       <div class="context-chip">
         <span>📌 {t('Talking about')} <b>{lesson.title}</b></span>
         <a href={`#/lesson/${enc(lesson.name)}`} class="small">{t('Open lesson')}</a>
-        <a href={`#/tutor?new=${Date.now()}`} class="small muted" aria-label="Talk about anything">✕</a>
+        <a href={`#/tutor?new=${Date.now()}`} class="small muted" aria-label="Talk about anything"><Icon name="close" size={18} /></a>
       </div>
     {/if}
     {#if !app.online}
@@ -379,7 +392,7 @@
     <div class="feed" bind:this={feed} aria-live="polite">
       {#each messages as m}
         <div class="msg {m.me ? 'me' : 'ai'}">
-          {#if !m.me}<div class="msg-face"><Mwalimu size={32} /></div>{/if}
+          {#if !m.me}<div class="msg-face"><Mwalimu size={32} mood={speaking === m ? 'talk' : 'calm'} /></div>{/if}
           <div class="bubble {m.me ? 'me' : 'ai'}">
             {#if m.me}
               {#if m.mode}<span class="mode-tag">{modes.find((x) => x[0] === m.mode)?.[2]}</span>{/if}
@@ -390,9 +403,9 @@
               {#if m.local}<div class="small muted" style="margin-top: 4px">🧮 Worked out on your device</div>{/if}
               <div class="msg-tools">
                 {#if canSpeak}
-                  <button class="tool" onclick={() => say(m)} aria-label={speaking === m ? 'Stop reading' : 'Read aloud'}>{speaking === m ? '⏹' : '🔈 ' + t('Listen')}</button>
+                  <button class="tool listen" class:on={speaking === m} onclick={() => say(m)}><Icon name={speaking === m ? 'stop' : 'sound'} size={18} />{t(speaking === m ? 'Stop reading' : 'Listen')}</button>
                 {/if}
-                <button class="tool" onclick={() => copy(m)} aria-label="Copy">⧉ {t('Copy')}</button>
+                <button class="tool" onclick={() => copy(m)}><Icon name="copy" size={17} />{t('Copy')}</button>
                 {#if m.interaction}
                   {#if m.feedback}<span class="small muted">Thanks!</span>{:else}
                     <button class="tool" aria-label="Helpful" onclick={() => rate(m, true)}>👍</button>
@@ -427,9 +440,14 @@
     <ErrorBox {error} />
 
     <div class="composer-wrap">
+      <div class="composer-top">
       <button class="modes-toggle" onclick={() => (showModes = !showModes)} aria-expanded={showModes}>
-        {mode ? `${modes.find((x) => x[0] === mode)[1]} ${modes.find((x) => x[0] === mode)[2]}` : '💡 ' + t('How should I help?')} <span class="muted">{showModes ? '▴' : '▾'}</span>
+        {mode ? `${modes.find((x) => x[0] === mode)[1]} ${modes.find((x) => x[0] === mode)[2]}` : '💡 ' + t('How should I help?')} <span class="muted turn" class:up={showModes}><Icon name="down" size={16} /></span>
       </button>
+      {#if canListen}
+        <button class="lang" onclick={() => pickLang(lang === 'en-KE' ? 'sw-KE' : 'en-KE')} aria-label="{t('I speak in')}: {lang === 'en-KE' ? 'English' : 'Kiswahili'}"><Icon name="mic" size={15} />{lang === 'en-KE' ? 'English' : 'Kiswahili'}</button>
+      {/if}
+      </div>
       <div class="modes" class:open={showModes} role="group" aria-label="How Mwalimu answers">
         {#each modes as [key, icon, label]}
           <button class="mode" class:on={mode === key} aria-pressed={mode === key} onclick={() => { mode = mode === key ? null : key; showModes = false }}>{icon} {t(label)}</button>
@@ -439,12 +457,12 @@
         <div class="photo-chip">
           <img src={photo.preview} alt="Ready to send" />
           <span class="grow small">Photo ready. Add a question, or just send it.</span>
-          <button class="tool" onclick={() => (photo = null)} aria-label="Remove photo">✕</button>
+          <button class="tool" onclick={() => (photo = null)} aria-label="Remove photo"><Icon name="close" size={18} /></button>
         </div>
       {/if}
       <div class="composer" class:listening>
         <input bind:this={picker} type="file" accept="image/*" capture="environment" onchange={pickPhoto} hidden />
-        <button class="round cam" onclick={() => picker.click()} disabled={busy || !app.online} aria-label="Ask with a photo" title="Ask with a photo">📷</button>
+        <button class="round cam" onclick={() => picker.click()} disabled={busy || !app.online} aria-label="Ask with a photo" title="Ask with a photo"><Icon name="camera" /></button>
         <textarea
           rows="1"
           bind:this={box}
@@ -455,20 +473,21 @@
           placeholder={listening ? 'Listening… speak now' : mode === 'check' ? 'Paste your answer or working…' : t('Ask Mwalimu anything…')}
           aria-label="Your question"
         ></textarea>
-        {#if canListen}
-          <button class="lang" onclick={toggleLang} title="Voice language" aria-label="Voice language">{lang === 'en-KE' ? 'EN' : 'SW'}</button>
-          <button class="round mic" class:on={listening} onclick={mic} disabled={!app.online || busy} aria-label={listening ? 'Stop listening' : 'Speak your question'}>{listening ? '■' : '🎤'}</button>
+        <!-- One button at the end: the mic until there is something to send. -->
+        {#if canListen && (listening || (!text.trim() && !photo))}
+          <button class="round mic" class:on={listening} onclick={mic} disabled={!app.online || busy} aria-label={listening ? 'Stop listening' : 'Speak your question'}><Icon name={listening ? 'stop' : 'mic'} /></button>
+        {:else}
+        <button class="round send" onclick={() => send()} disabled={busy || (!text.trim() && !photo)} aria-label="Send"><Icon name="send" /></button>
         {/if}
-        <button class="round send" onclick={() => send()} disabled={busy || (!text.trim() && !photo)} aria-label="Send">➤</button>
       </div>
       <div class="composer-foot">
         {#if quota && quota.limit}
           <span class="quota" title="Questions left today"><i style="width: {quotaPercent}%"></i></span>
-          <span>{quota.remaining ?? '∞'} / {quota.limit} {t('questions left today')}</span>
+          <span>{quota.remaining ?? '∞'}/{quota.limit} {t('left today')}</span>
         {/if}
         <span class="grow"></span>
         <span class="hide-sm">Mwalimu can make mistakes. Feeling unsafe? Call Childline Kenya on 116 (free).</span>
-        <span class="show-sm">{t('Feeling unsafe? Call 116 (free)')}</span>
+        <span class="show-sm">{t('Unsafe? Call 116, free')}</span>
       </div>
     </div>
   </section>
@@ -485,3 +504,23 @@
     </aside>
   {/if}
 </div>
+
+<Modal bind:open={voiceOpen} title={t("Mwalimu's voice")}>
+  <div class="stack">
+    <label class="row between">
+      <b>{t('Read every answer aloud')}</b>
+      <input type="checkbox" class="switch" role="switch" checked={readAloud} onchange={toggleRead} />
+    </label>
+    <VoiceSettings />
+    {#if canListen}
+      <div class="row between wrap">
+        <b>{t('I speak in')}</b>
+        <div class="row" style="gap: 6px">
+          {#each [['en-KE', 'English'], ['sw-KE', 'Kiswahili']] as [tag, label]}
+            <button class="tab" class:on={lang === tag} aria-pressed={lang === tag} onclick={() => pickLang(tag)}>{label}</button>
+          {/each}
+        </div>
+      </div>
+    {/if}
+  </div>
+</Modal>
