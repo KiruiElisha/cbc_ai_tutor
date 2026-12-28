@@ -367,9 +367,19 @@ def daily() -> None:
 
 	Both run on the long queue: a lesson takes a minute or more to write, longer than a
 	scheduled job may run, and one job id each means a run still going is not started twice."""
+	from cbc_ai_tutor.ai.assignments import enqueue_top_up
+
 	if not cint(common.setting("ai_enabled", 1)):
 		return
 	enqueue_free_lessons()
+	enqueue_top_up()
+	frappe.enqueue(
+		"cbc_ai_tutor.ai.assignments.mark_waiting",
+		queue="long",
+		timeout=60 * 60 * 3,
+		job_id="cbc-mark-waiting",
+		deduplicate=True,
+	)
 	frappe.enqueue(
 		"cbc_ai_tutor.api.tutor.prewrite_answers",
 		queue="long",

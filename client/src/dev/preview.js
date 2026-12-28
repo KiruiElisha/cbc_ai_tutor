@@ -59,8 +59,12 @@ const parentField = { strand: 'course', sub_strand: 'strand', lesson: 'course', 
 const mine = {
   lesson_progress: [{ lesson: 'L-FRAC-1', status: 'In Progress', progress: 60, last_opened: '2026-10-30 08:12:00' }, { lesson: 'L-WHOLE-1', status: 'Completed', progress: 100, last_opened: '2026-10-29 17:40:00' }],
   quiz_attempt: [{ quiz: 'Q-PV', score: 80, created: '2026-10-29 17:45:00' }, { quiz: 'Q-FRAC', score: 50, created: '2026-10-30 08:20:00' }],
-  assignment: [{ name: 'ASG-1', title: 'Measure things at home', assignment_type: 'Homework', status: 'Published', due_date: '2026-11-04', course: 'MATH-G4', description: '<p>Measure 3 things at home in centimetres.</p>' }],
-  submission: [],
+  assignment: [{ name: 'ASG-1', title: 'Measure things at home', assignment_type: 'Homework', status: 'Published', due_date: '2026-11-04', course: 'MATH-G4', description: '<p>Measure 3 things at home in centimetres.</p>' },
+    { name: 'ASG-10', by_ai: 1, title: 'Draw a plant and label it', assignment_type: 'Project', status: 'Published', due_date: '2027-01-08', sub_strand: 'SUB-PLANT', description: '1. Draw a plant near your home.\n2. Label its parts.\n3. Write what each part does.' },
+    { name: 'ASG-9', by_ai: 1, title: 'Share a chapati fairly', assignment_type: 'Homework', status: 'Published', due_date: '2027-01-04', sub_strand: 'SUB-FRAC', description: '1. Draw a round chapati.\n2. Cut it into 4 equal parts and shade 3.\n3. Write the fraction you shaded.\n\n**Hand in** a photo of your drawing.\n\n**Good work** has equal parts and the right fraction.' }],
+  submission: [
+    { assignment: 'ASG-10', status: 'Returned', grade_given: 'Approaching Expectations', remarks: 'You named the roots and the leaves well. Now add the stem, and write what each part does for the plant.', submission_date: '2026-12-27 16:20:00', answer_text: 'Roots and leaves' },
+  ],
   practice: [],
   competency: [],
 }

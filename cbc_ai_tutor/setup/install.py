@@ -174,6 +174,17 @@ def after_migrate():
 	import_bundled()
 	_bundled_lessons()
 	_free_lessons()
+	_mwalimu_assignments()
+
+
+def _mwalimu_assignments():
+	"""Every grade with learners gets work set by Mwalimu, written in the background after a migrate."""
+	try:
+		from cbc_ai_tutor.ai.assignments import enqueue_top_up
+
+		enqueue_top_up()
+	except Exception:
+		frappe.log_error(title="CBC Mwalimu assignments could not be queued")
 
 
 def _bundled_lessons():
