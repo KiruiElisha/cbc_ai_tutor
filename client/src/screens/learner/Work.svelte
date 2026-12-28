@@ -3,6 +3,7 @@
   import { enc } from '../../lib/router.svelte.js'
   import { date } from '../../lib/format.js'
   import * as L from '../../lib/learner.js'
+  import { t, tf } from '../../lib/i18n.js'
   import TopBar from '../../components/TopBar.svelte'
   import Loading from '../../components/Loading.svelte'
   import Empty from '../../components/Empty.svelte'
@@ -33,18 +34,18 @@
   const tone = (s) => ({ Reviewed: 'ok', Submitted: 'brand', Late: 'warn', Returned: 'warn', 'Not accepted': 'bad' })[s] || ''
 </script>
 
-<TopBar title="Assignments" />
+<TopBar title={t('Assignments')} />
 <div class="page">
   <div class="tabs">
-    <button class="tab" class:on={tab === 'todo'} onclick={() => (tab = 'todo')}>To do</button>
-    <button class="tab" class:on={tab === 'done'} onclick={() => (tab = 'done')}>Handed in</button>
-    <button class="tab" class:on={tab === 'missed'} onclick={() => (tab = 'missed')}>Closed</button>
+    <button class="tab" class:on={tab === 'todo'} onclick={() => (tab = 'todo')}>{t('To do')}</button>
+    <button class="tab" class:on={tab === 'done'} onclick={() => (tab = 'done')}>{t('Handed in')}</button>
+    <button class="tab" class:on={tab === 'missed'} onclick={() => (tab = 'missed')}>{t('Closed')}</button>
   </div>
   {#if loading}
     <Loading />
   {:else if !shown.length}
-    <Empty icon={tab === 'todo' ? '🎉' : '📭'} title={tab === 'todo' ? 'Nothing to do right now' : 'Nothing here yet'}>
-      <p class="small">Assignments from your teachers appear here after you sync.</p>
+    <Empty icon={tab === 'todo' ? '🎉' : '📭'} title={t(tab === 'todo' ? 'Nothing to do right now' : 'Nothing here yet')}>
+      <p class="small">{t('Assignments from your teachers appear here after you sync.')}</p>
     </Empty>
   {:else}
     {#each shown as a}
@@ -53,12 +54,12 @@
         <div class="grow">
           <b>{a.title}</b>
           <div class="small muted">
-            {a.assignment_type}
-            {#if a.due_date} · due {date(a.due_date)}{/if}
+            {t(a.assignment_type)}
+            {#if a.due_date} · {tf('due {date}', { date: date(a.due_date) })}{/if}
           </div>
         </div>
-        {#if a.sub}<span class="pill {tone(a.sub.status)}">{a.sub.status}</span>
-        {:else if overdue(a)}<span class="pill bad">Overdue</span>{/if}
+        {#if a.sub}<span class="pill {tone(a.sub.status)}">{t(a.sub.status)}</span>
+        {:else if overdue(a)}<span class="pill bad">{t('Overdue')}</span>{/if}
       </a>
     {/each}
   {/if}

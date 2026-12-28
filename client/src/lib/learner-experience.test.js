@@ -82,8 +82,9 @@ test('every challenge can be done', () => {
 test('Kiswahili covers the learner screens, with the same values in each sentence', async () => {
   const dir = new URL('../', import.meta.url)
   const files = ['screens/learner/', 'components/', 'components/play/', 'lib/'].flatMap((d) =>
-    readdirSync(new URL(d, dir)).filter((f) => /\.(svelte|js)$/.test(f) && !/test\.js$/.test(f)).map((f) => d + f))
-  const texts = new Set()
+    readdirSync(new URL(d, dir)).filter((f) => /\.(svelte|js)$/.test(f) && !/test\.js$/.test(f)).map((f) => d + f)).concat('App.svelte', 'screens/Settings.svelte')
+  const texts = new Set(['Normal', 'Large', 'Extra large', 'Like the device', 'Light', 'Dark', 'Learner',
+    'Homework', 'Assignment', 'Project', 'Quiz', 'Mwalimu Practice', 'Submitted', 'Reviewed', 'Returned', 'Late'])
   for (const f of files) {
     const source = readFileSync(new URL(f, dir), 'utf8')
     // Every quoted text inside t(…), tf(…) and word(…), up to the values.

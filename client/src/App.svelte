@@ -195,7 +195,7 @@
       <div class="grow"></div>
       <div class="small muted" style="padding: 0 12px">
         {app.session?.profile?.learner?.name || app.session?.profile?.full_name || ''}
-        {#if roleKey === 'Learner' && app.pending}<br />{app.pending} waiting to send{/if}
+        {#if roleKey === 'Learner' && app.pending}<br />{app.pending} {t('waiting to send')}{/if}
       </div>
     </aside>
     <div class="main">

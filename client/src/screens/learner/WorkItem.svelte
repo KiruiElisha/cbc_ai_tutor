@@ -5,6 +5,7 @@
   import FilePreview from '../../components/FilePreview.svelte'
   import { date, dateTime, markdown, plain } from '../../lib/format.js'
   import * as L from '../../lib/learner.js'
+  import { t, tf } from '../../lib/i18n.js'
   import TopBar from '../../components/TopBar.svelte'
   import Loading from '../../components/Loading.svelte'
   import Empty from '../../components/Empty.svelte'
@@ -31,7 +32,7 @@
     e.preventDefault()
     if (!answer.trim() && !file) return
     if (file && file.size > 8 * 1024 * 1024) {
-      toast('Files can be up to 8 MB. Take a smaller photo.', 'error')
+      toast(t('Files can be up to 8 MB. Take a smaller photo.'), 'error')
       return
     }
     busy = true
@@ -42,7 +43,7 @@
         payload.attachment_data = await fileToBase64(file)
       }
       await queue('assignment_submission', payload)
-      toast(app.online ? 'Sending your work…' : 'Saved. It will send when you are online.', 'ok')
+      toast(t(app.online ? 'Sending your work…' : 'Saved. It will send when you are online.'), 'ok')
       file = null
       await load()
     } catch (err) {
@@ -53,37 +54,37 @@
   }
 </script>
 
-<TopBar title={a?.title || 'Assignment'} backTo="/work" />
+<TopBar title={a?.title || t('Assignment')} backTo="/work" />
 <div class="page">
   {#if loading}
     <Loading />
   {:else if !a}
-    <Empty icon="🔍" title="Assignment not found"><p>Sync to refresh your assignments.</p></Empty>
+    <Empty icon="🔍" title={t('Assignment not found')}><p>{t('Sync to refresh your assignments.')}</p></Empty>
   {:else}
     <div class="row wrap small" style="margin-bottom: 10px">
-      <span class="pill brand">{a.assignment_type}</span>
-      {#if a.due_date}<span class="pill">Due {date(a.due_date)}</span>{/if}
+      <span class="pill brand">{t(a.assignment_type)}</span>
+      {#if a.due_date}<span class="pill">{tf('Due {date}', { date: date(a.due_date) })}</span>{/if}
       {#if a.competency_type}<span class="pill">{a.competency_type}</span>{/if}
-      {#if a.status === 'Closed'}<span class="pill bad">Closed</span>{/if}
+      {#if a.status === 'Closed'}<span class="pill bad">{t('Closed')}</span>{/if}
     </div>
     <h1>{a.title}</h1>
     <div class="card prose">{@html markdown(a.description || '')}</div>
     {#if a.assignment_type === 'Mwalimu Practice'}
-      <a class="btn block" style="margin-top: 14px" href={`#/tutor?assignment=${encodeURIComponent(a.name)}&mode=quiz&ask=${encodeURIComponent("I'm ready to practise: " + a.title)}`}>🦉 Practise with Mwalimu</a>
-      <p class="small muted center">Mwalimu asks you questions on this topic, one at a time. Your teacher sees how you did.</p>
+      <a class="btn block" style="margin-top: 14px" href={`#/tutor?assignment=${encodeURIComponent(a.name)}&mode=quiz&ask=${encodeURIComponent("I'm ready to practise: " + a.title)}`}>🦉 {t('Practise with Mwalimu')}</a>
+      <p class="small muted center">{t('Mwalimu asks you questions on this topic, one at a time. Your teacher sees how you did.')}</p>
     {/if}
     {#if a.attachment}
-      <div style="margin-top: 12px"><FilePreview fileUrl={a.attachment} label={app.online ? 'Open the worksheet' : 'Worksheet (needs internet)'} /></div>
+      <div style="margin-top: 12px"><FilePreview fileUrl={a.attachment} label={t(app.online ? 'Open the worksheet' : 'Worksheet (needs internet)')} /></div>
     {/if}
 
     {#if sub}
       <div class="card" style="margin-top: 14px">
-        <div class="row between"><h3 style="margin: 0">Your work</h3><span class="pill">{sub.status}</span></div>
-        {#if sub.submission_date}<div class="small muted">Handed in {dateTime(sub.submission_date)}</div>{/if}
+        <div class="row between"><h3 style="margin: 0">{t('Your work')}</h3><span class="pill">{t(sub.status)}</span></div>
+        {#if sub.submission_date}<div class="small muted">{t('Handed in')} {dateTime(sub.submission_date)}</div>{/if}
         {#if sub.sync_error}<div class="banner bad small" style="margin-top: 8px">{sub.sync_error}</div>{/if}
         {#if sub.grade_given || sub.remarks}
           <div class="banner ok" style="margin-top: 10px">
-            <div><b>Teacher's feedback</b>{#if sub.grade_given}: {sub.grade_given}{/if}<br />{sub.remarks || ''}</div>
+            <div><b>{t("Teacher's feedback")}</b>{#if sub.grade_given}: {sub.grade_given}{/if}<br />{sub.remarks || ''}</div>
           </div>
         {/if}
       </div>
@@ -91,14 +92,14 @@
 
     {#if canSubmit}
       <form class="card" style="margin-top: 14px" onsubmit={submit}>
-        <h3>{sub ? 'Hand in again' : 'Hand in your work'}</h3>
-        <label class="field"><span>Your answer</span><textarea bind:value={answer} maxlength="20000" placeholder="Write your answer here…"></textarea></label>
+        <h3>{t(sub ? 'Hand in again' : 'Hand in your work')}</h3>
+        <label class="field"><span>{t('Your answer')}</span><textarea bind:value={answer} maxlength="20000" placeholder={t('Write your answer here…')}></textarea></label>
         <label class="field">
-          <span>Photo or file (optional)</span>
+          <span>{t('Photo or file (optional)')}</span>
           <input type="file" accept="image/*,.pdf,.doc,.docx,.txt,audio/*" capture="environment" onchange={(e) => (file = e.currentTarget.files?.[0] || null)} />
         </label>
-        <button class="btn" disabled={busy || (!answer.trim() && !file)}>{busy ? 'Saving…' : 'Hand in'}</button>
-        {#if !app.online}<div class="small muted" style="margin-top: 8px">You are offline. Your work is saved and sends when you reconnect.</div>{/if}
+        <button class="btn" disabled={busy || (!answer.trim() && !file)}>{t(busy ? 'Saving…' : 'Hand in')}</button>
+        {#if !app.online}<div class="small muted" style="margin-top: 8px">{t('You are offline. Your work is saved and sends when you reconnect.')}</div>{/if}
       </form>
     {/if}
   {/if}

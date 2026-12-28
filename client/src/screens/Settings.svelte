@@ -12,7 +12,7 @@
   import { canSpeak } from '../lib/voice.js'
   import { prefs, setPref } from '../lib/prefs.js'
   import { readsQuestions } from '../lib/young.js'
-  import { t } from '../lib/i18n.js'
+  import { t, tf } from '../lib/i18n.js'
 
   let role = $derived(app.session?.role || null)
   let adult = $derived(role === 'Parent' || role === 'Teacher')
@@ -83,7 +83,7 @@
   }
 
   async function logout() {
-    if (role === 'Learner' && app.pending && !confirm(`${app.pending} item(s) have not been sent yet and will be lost. Sign out anyway?`)) return
+    if (role === 'Learner' && app.pending && !confirm(tf('{n} item(s) have not been sent yet and will be lost. Sign out anyway?', { n: app.pending }))) return
     busy = true
     try {
       await call('logout')
@@ -95,27 +95,27 @@
   }
 
   async function wipe() {
-    if (!confirm('Remove all accounts, lessons and unsent work from this device?')) return
+    if (!confirm(t('Remove all accounts, lessons and unsent work from this device?'))) return
     await call('wipe_device')
     await refreshState()
     go('/', { replace: true })
   }
 </script>
 
-<TopBar title="Settings" backTo={role ? null : '/'} />
+<TopBar title={t('Settings')} backTo={role ? null : '/'} />
 <div class="page" style="max-width: 720px">
   {#if app.session}
     <div class="card">
-      <div class="small muted">Signed in as</div>
+      <div class="small muted">{t('Signed in as')}</div>
       <b>{app.session.profile?.learner?.name || app.session.profile?.full_name || app.session.user}</b>
-      <div class="small muted">{role}{app.session.profile?.learner?.learner_code ? ' · ' + app.session.profile.learner.learner_code : ''}</div>
+      <div class="small muted">{t(role)}{app.session.profile?.learner?.learner_code ? ' · ' + app.session.profile.learner.learner_code : ''}</div>
       <div class="row wrap" style="margin-top: 12px">
         {#if role === 'Learner' && app.parentWaiting}
-          <button class="btn sm" onclick={backToParent}>Back to parent</button>
+          <button class="btn sm" onclick={backToParent}>{t('Back to parent')}</button>
         {/if}
-        {#if role === 'Learner'}<a class="btn sm ghost" href="#/sync">Sync ({app.pending} waiting)</a>{/if}
+        {#if role === 'Learner'}<a class="btn sm ghost" href="#/sync">{tf('Sync ({n} waiting)', { n: app.pending })}</a>{/if}
         {#if adult}<button class="btn sm ghost" onclick={() => (pwOpen = true)}>Change password</button>{/if}
-        <button class="btn sm ghost danger" onclick={logout} disabled={busy}>Sign out</button>
+        <button class="btn sm ghost danger" onclick={logout} disabled={busy}>{t('Sign out')}</button>
       </div>
     </div>
   {/if}
@@ -133,21 +133,21 @@
     {/each}
   {/if}
 
-  <div class="section"><h2>Display</h2></div>
+  <div class="section"><h2>{t('Display')}</h2></div>
   <div class="card flat stack">
     <div class="row between wrap">
-      <b>Colours</b>
+      <b>{t('Colours')}</b>
       <div class="row wrap" style="gap: 6px">
         {#each [['auto', 'Like the device'], ['light', 'Light'], ['dark', 'Dark']] as [v, label]}
-          <button class="tab" class:on={display.theme === v} onclick={() => pick('theme', v)}>{label}</button>
+          <button class="tab" class:on={display.theme === v} onclick={() => pick('theme', v)}>{t(label)}</button>
         {/each}
       </div>
     </div>
     <div class="row between wrap">
-      <b>Text size</b>
+      <b>{t('Text size')}</b>
       <div class="row wrap" style="gap: 6px">
         {#each [['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra large']] as [v, label]}
-          <button class="tab" class:on={display.text === v} onclick={() => pick('text', v)}>{label}</button>
+          <button class="tab" class:on={display.text === v} onclick={() => pick('text', v)}>{t(label)}</button>
         {/each}
       </div>
     </div>
@@ -166,14 +166,14 @@
         <input type="checkbox" class="switch" role="switch" aria-labelledby="read-questions" checked={readsQuestions()} onchange={(e) => pick('readQuestions', e.currentTarget.checked ? 'on' : 'off')} />
       </div>
     {/if}
-    <p class="small muted" style="margin: 0">Kiswahili covers the learner's screens: menus, lessons, quizzes, practice and Mwalimu. Mwalimu answers in Kiswahili when asked in Kiswahili.</p>
+    <p class="small muted" style="margin: 0">{t("Kiswahili covers the learner's screens. Lessons and questions stay in the language they were written in, and Mwalimu answers in Kiswahili when asked in Kiswahili.")}</p>
   </div>
 
-  <div class="section"><h2>This device</h2></div>
+  <div class="section"><h2>{t('This device')}</h2></div>
   <div class="card flat">
     <div class="row between wrap">
-      <div><b>Remove everything from this device</b><div class="small muted">For shared or sold devices.</div></div>
-      <button class="btn sm ghost danger" onclick={wipe}>Remove</button>
+      <div><b>{t('Remove everything from this device')}</b><div class="small muted">{t('For shared or sold devices.')}</div></div>
+      <button class="btn sm ghost danger" onclick={wipe}>{t('Remove')}</button>
     </div>
   </div>
 </div>

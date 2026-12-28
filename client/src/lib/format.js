@@ -1,5 +1,6 @@
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
+import { t, tf } from './i18n.js'
 
 marked.setOptions({ gfm: true, breaks: true })
 
@@ -49,11 +50,11 @@ export function dateTime(v) {
 
 export function ago(v) {
   const d = parse(v)
-  if (!d || isNaN(d)) return 'never'
+  if (!d || isNaN(d)) return t('never')
   const s = (Date.now() - d.getTime()) / 1000
-  if (s < 60) return 'just now'
-  if (s < 3600) return `${Math.round(s / 60)} min ago`
-  if (s < 86400) return `${Math.round(s / 3600)} h ago`
+  if (s < 60) return t('just now')
+  if (s < 3600) return tf('{n} min ago', { n: Math.round(s / 60) })
+  if (s < 86400) return tf('{n} h ago', { n: Math.round(s / 3600) })
   return date(v)
 }
 

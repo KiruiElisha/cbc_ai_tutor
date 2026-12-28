@@ -1,6 +1,7 @@
 <script>
   import { get, errorText, base64ToBlobUrl } from '../lib/tauri.js'
   import Modal from './Modal.svelte'
+  import { t } from '../lib/i18n.js'
 
   /** `path` is 'sync.file' for learners, 'teacher.file' for teachers. */
   let { fileUrl, path = 'sync.file', label = 'Open file' } = $props()
@@ -29,7 +30,7 @@
 
 <button class="btn ghost sm" type="button" onclick={show}>📎 {label}</button>
 
-<Modal bind:open title={file?.name || 'File'}>
+<Modal bind:open title={file?.name || t('File')}>
   {#if busy}
     <div class="loading"><span class="spinner"></span></div>
   {:else if error}
@@ -42,8 +43,8 @@
     {:else if ['mp3', 'm4a'].includes(file.ext)}
       <audio controls src={file.url} style="width: 100%"></audio>
     {:else}
-      <p class="muted">This file type can't be shown in the app.</p>
+      <p class="muted">{t("This file type can't be shown in the app.")}</p>
     {/if}
-    <a class="btn ghost sm" style="margin-top: 12px" href={file.url} download={file.name}>Save a copy</a>
+    <a class="btn ghost sm" style="margin-top: 12px" href={file.url} download={file.name}>{t('Save a copy')}</a>
   {/if}
 </Modal>

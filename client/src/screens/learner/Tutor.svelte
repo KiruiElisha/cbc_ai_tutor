@@ -16,7 +16,7 @@
   import Mwalimu from '../../components/Mwalimu.svelte'
   import Loading from '../../components/Loading.svelte'
   import ErrorBox from '../../components/ErrorBox.svelte'
-  import { t } from '../../lib/i18n.js'
+  import { t, tf } from '../../lib/i18n.js'
 
   let { params } = $props()
   let lesson = $state(null)
@@ -152,7 +152,7 @@
       photo = await shrinkPhoto(file)
       box?.focus()
     } catch (err) {
-      toast(err.message || 'That photo could not be used.', 'error')
+      toast(err.message || t('That photo could not be used.'), 'error')
     }
   }
 
@@ -161,7 +161,7 @@
     const sentPhoto = photo
     if ((!message && !sentPhoto) || busy) return
     if (sentPhoto && !app.online) {
-      toast('Photos need the internet. Type the question to work out sums offline.', 'error')
+      toast(t('Photos need the internet. Type the question to work out sums offline.'), 'error')
       return
     }
     photo = null
@@ -182,7 +182,7 @@
       return
     }
     if (!app.online) {
-      messages.push({ me: false, text: 'I need the internet to answer that. I can still work out sums offline, like **3/4 + 1/2** or **25% of 200**.', local: true })
+      messages.push({ me: false, text: t('I need the internet to answer that. I can still work out sums offline, like **3/4 + 1/2** or **25% of 200**.'), local: true })
       scroll()
       return
     }
@@ -287,9 +287,9 @@
   async function copy(m) {
     try {
       await navigator.clipboard.writeText(m.text)
-      toast('Copied', 'ok')
+      toast(t('Copied'), 'ok')
     } catch {
-      toast('Could not copy on this device.', 'error')
+      toast(t('Could not copy on this device.'), 'error')
     }
   }
 
@@ -333,11 +333,11 @@
       <div class="context-chip">
         <span>📌 {t('Talking about')} <b>{lesson.title}</b></span>
         <a href={`#/lesson/${enc(lesson.name)}`} class="small">{t('Open lesson')}</a>
-        <a href={`#/tutor?new=${Date.now()}`} class="small muted" aria-label="Talk about anything"><Icon name="close" size={18} /></a>
+        <a href={`#/tutor?new=${Date.now()}`} class="small muted" aria-label={t('Talk about anything')}><Icon name="close" size={18} /></a>
       </div>
     {/if}
     {#if !app.online}
-      <div class="banner info">📶 You are offline. Mwalimu can still work out sums; other questions need the internet.</div>
+      <div class="banner info">📶 {t('You are offline. Mwalimu can still work out sums; other questions need the internet.')}</div>
     {/if}
 
     {#if loading}
@@ -346,24 +346,24 @@
       <div class="tutor-hello">
         <div class="mwalimu-face"><Mwalimu size={62} mood="happy" /></div>
         <div>
-          <h2>Hujambo{firstName ? `, ${firstName}` : ''}! I'm Mwalimu</h2>
-          <p class="muted">Ask me about any lesson. I'll help you think it through, one step at a time{canListen ? ', and you can talk to me too' : ''}.</p>
+          <h2>Hujambo{firstName ? `, ${firstName}` : ''}! {t("I'm Mwalimu")}</h2>
+          <p class="muted">{t("Ask me about any lesson. I'll help you think it through, one step at a time.")} {canListen ? t('You can talk to me too.') : ''}</p>
         </div>
       </div>
       <div class="ideas">
         {#each ideas as [icon, idea, style]}
-          <button class="idea" onclick={() => send(lesson && !style ? `${idea} (lesson: ${lesson.title})` : idea, style)} disabled={!app.online || busy}>
-            <span class="idea-icon">{icon}</span><span>{idea}</span>
+          <button class="idea" onclick={() => send(lesson && !style ? `${t(idea)} (lesson: ${lesson.title})` : t(idea), style)} disabled={!app.online || busy}>
+            <span class="idea-icon">{icon}</span><span>{t(idea)}</span>
           </button>
         {/each}
       </div>
       {#if past?.data?.length}
-        <div class="section show-narrow"><h2>Earlier chats</h2></div>
+        <div class="section show-narrow"><h2>{t('Earlier chats')}</h2></div>
         <div class="show-narrow">
           {#each past.data.slice(0, 5) as c}
             <a class="past" href={`#/tutor?conversation=${enc(c.conversation)}`}>
               <span class="past-dot">💬</span>
-              <span class="grow"><b>{c.topic || 'Chat'}</b><small>{c.messages} {c.messages === 1 ? 'message' : 'messages'} · {ago(c.last)}</small></span>
+              <span class="grow"><b>{c.topic || t('Chat')}</b><small>{tf(c.messages === 1 ? '{n} message' : '{n} messages', { n: c.messages })} · {ago(c.last)}</small></span>
               <span class="muted">›</span>
             </a>
           {/each}
@@ -377,21 +377,21 @@
           {#if !m.me}<div class="msg-face"><Mwalimu size={32} mood={speaking === m ? 'talk' : 'calm'} /></div>{/if}
           <div class="bubble {m.me ? 'me' : 'ai'}">
             {#if m.me}
-              {#if m.mode}<span class="mode-tag">{modes.find((x) => x[0] === m.mode)?.[2]}</span>{/if}
+              {#if m.mode}<span class="mode-tag">{t(modes.find((x) => x[0] === m.mode)?.[2] || '')}</span>{/if}
               {#if m.photo}<img class="sent-photo" src={m.photo} alt="What you sent" />{/if}
               {m.text}
             {:else}
               <div class="prose">{@html tutorHtml(m.text)}</div>
-              {#if m.local}<div class="small muted" style="margin-top: 4px">🧮 Worked out on your device</div>{/if}
+              {#if m.local}<div class="small muted" style="margin-top: 4px">🧮 {t('Worked out on your device')}</div>{/if}
               <div class="msg-tools">
                 {#if canSpeak}
                   <button class="tool listen" class:on={speaking === m} onclick={() => say(m)}><Icon name={speaking === m ? 'stop' : 'sound'} size={18} />{t(speaking === m ? 'Stop reading' : 'Listen')}</button>
                 {/if}
                 <button class="tool" onclick={() => copy(m)}><Icon name="copy" size={17} />{t('Copy')}</button>
                 {#if m.interaction}
-                  {#if m.feedback}<span class="small muted">Thanks!</span>{:else}
-                    <button class="tool" aria-label="Helpful" onclick={() => rate(m, true)}>👍</button>
-                    <button class="tool" aria-label="Not helpful" onclick={() => rate(m, false)}>👎</button>
+                  {#if m.feedback}<span class="small muted">{t('Thanks!')}</span>{:else}
+                    <button class="tool" aria-label={t('Helpful')} onclick={() => rate(m, true)}>👍</button>
+                    <button class="tool" aria-label={t('Not helpful')} onclick={() => rate(m, false)}>👎</button>
                   {/if}
                 {/if}
               </div>
@@ -424,7 +424,7 @@
     <div class="composer-wrap">
       <div class="composer-top">
       <button class="modes-toggle" onclick={() => (showModes = !showModes)} aria-expanded={showModes}>
-        {mode ? `${modes.find((x) => x[0] === mode)[1]} ${modes.find((x) => x[0] === mode)[2]}` : '💡 ' + t('How should I help?')} <span class="muted turn" class:up={showModes}><Icon name="down" size={16} /></span>
+        {mode ? `${modes.find((x) => x[0] === mode)[1]} ${t(modes.find((x) => x[0] === mode)[2])}` : '💡 ' + t('How should I help?')} <span class="muted turn" class:up={showModes}><Icon name="down" size={16} /></span>
       </button>
       {#if canListen}
         <button class="lang" onclick={() => pickLang(lang === 'en-KE' ? 'sw-KE' : 'en-KE')} aria-label="{t('I speak in')}: {lang === 'en-KE' ? 'English' : 'Kiswahili'}"><Icon name="mic" size={15} />{lang === 'en-KE' ? 'English' : 'Kiswahili'}</button>
@@ -438,13 +438,13 @@
       {#if photo}
         <div class="photo-chip">
           <img src={photo.preview} alt="Ready to send" />
-          <span class="grow small">Photo ready. Add a question, or just send it.</span>
-          <button class="tool" onclick={() => (photo = null)} aria-label="Remove photo"><Icon name="close" size={18} /></button>
+          <span class="grow small">{t('Photo ready. Add a question, or just send it.')}</span>
+          <button class="tool" onclick={() => (photo = null)} aria-label={t('Remove photo')}><Icon name="close" size={18} /></button>
         </div>
       {/if}
       <div class="composer" class:listening>
         <input bind:this={picker} type="file" accept="image/*" capture="environment" onchange={pickPhoto} hidden />
-        <button class="round cam" onclick={() => picker.click()} disabled={busy || !app.online} aria-label="Ask with a photo" title="Ask with a photo"><Icon name="camera" /></button>
+        <button class="round cam" onclick={() => picker.click()} disabled={busy || !app.online} aria-label={t('Ask with a photo')} title={t('Ask with a photo')}><Icon name="camera" /></button>
         <textarea
           rows="1"
           bind:this={box}
@@ -452,14 +452,14 @@
           oninput={grow}
           onkeydown={onkey}
           maxlength="2000"
-          placeholder={listening ? 'Listening… speak now' : mode === 'check' ? 'Paste your answer or working…' : t('Ask Mwalimu anything…')}
-          aria-label="Your question"
+          placeholder={t(listening ? 'Listening… speak now' : mode === 'check' ? 'Paste your answer or working…' : 'Ask Mwalimu anything…')}
+          aria-label={t('Your question')}
         ></textarea>
         <!-- One button at the end: the mic until there is something to send. -->
         {#if canListen && (listening || (!text.trim() && !photo))}
-          <button class="round mic" class:on={listening} onclick={mic} disabled={!app.online || busy} aria-label={listening ? 'Stop listening' : 'Speak your question'}><Icon name={listening ? 'stop' : 'mic'} /></button>
+          <button class="round mic" class:on={listening} onclick={mic} disabled={!app.online || busy} aria-label={t(listening ? 'Stop listening' : 'Speak your question')}><Icon name={listening ? 'stop' : 'mic'} /></button>
         {:else}
-        <button class="round send" onclick={() => send()} disabled={busy || (!text.trim() && !photo)} aria-label="Send"><Icon name="send" /></button>
+        <button class="round send" onclick={() => send()} disabled={busy || (!text.trim() && !photo)} aria-label={t('Send')}><Icon name="send" /></button>
         {/if}
       </div>
       <div class="composer-foot">
@@ -468,21 +468,21 @@
           <span>{quota.remaining ?? '∞'}/{quota.limit} {t('left today')}</span>
         {/if}
         <span class="grow"></span>
-        <span class="hide-sm">Mwalimu can make mistakes. Feeling unsafe? Call Childline Kenya on 116 (free).</span>
+        <span class="hide-sm">{t('Mwalimu can make mistakes. Feeling unsafe? Call Childline Kenya on 116 (free).')}</span>
         <span class="show-sm">{t('Unsafe? Call 116, free')}</span>
       </div>
     </div>
   </section>
 
   {#if past?.data?.length}
-    <aside class="tutor-side" aria-label="Earlier chats">
-      <h3>Earlier chats</h3>
+    <aside class="tutor-side" aria-label={t('Earlier chats')}>
+      <h3>{t('Earlier chats')}</h3>
       {#each past.data as c}
         <a class="past" class:on={c.conversation === conversation} href={`#/tutor?conversation=${enc(c.conversation)}`}>
-          <span class="grow"><b>{c.topic || 'Chat'}</b><small>{c.messages} {c.messages === 1 ? 'message' : 'messages'} · {ago(c.last)}</small></span>
+          <span class="grow"><b>{c.topic || t('Chat')}</b><small>{tf(c.messages === 1 ? '{n} message' : '{n} messages', { n: c.messages })} · {ago(c.last)}</small></span>
         </a>
       {/each}
-      <p class="small muted" style="margin-top: 14px">Feeling unsafe or upset? Talk to a parent or teacher, or call Childline Kenya on <b>116</b> (free).</p>
+      <p class="small muted" style="margin-top: 14px">{t('Feeling unsafe or upset? Talk to a parent or teacher, or call Childline Kenya on 116 (free).')}</p>
     </aside>
   {/if}
 </div>
