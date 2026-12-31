@@ -25,6 +25,13 @@ doc_events = {
 
 doctype_js = {"Program": "public/js/program.js"}
 
+# Everyone learns in the web app. Education sends signed-in learners and parents to its own portal
+# (/edu-portal), which this site does not use, so the link in an email opened "Page not found".
+role_home_page = {"Student": "learn", "Guardian": "learn"}
+website_redirects = [
+	{"source": r"/edu-portal(/.*)?", "target": "/learn", "redirect_http_status": 302},
+]
+
 scheduler_events = {
 	"cron": {
 		"*/10 * * * *": ["cbc_ai_tutor.tasks.reconcile_pending_payments"],
